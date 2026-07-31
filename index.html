@@ -3,739 +3,784 @@
 <html lang="bg">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Yuseinov Marketing Agency</title>
 
 <style>
-:root{
- --bg:#060609;
- --panel:#0d0d12;
- --panel2:#111117;
- --border:#ffffff12;
- --text:#f7f7fa;
- --muted:#8b8b98;
- --purple:#8064ff;
- --green:#45e39a;
- --yellow:#ffc45b;
- --red:#ff6680;
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+html{
+    scroll-behavior:smooth;
+}
 
 body{
- background:var(--bg);
- color:var(--text);
- font-family:Inter,Arial,sans-serif;
+    background:#050507;
+    color:#fff;
+    font-family:Inter,Arial,sans-serif;
 }
 
-button,input,select,textarea{font:inherit}
+button,input,textarea,select{
+    font:inherit;
+}
 
-button{cursor:pointer}
-
-button,input,select,textarea{
- outline:none;
+button{
+    cursor:pointer;
 }
 
 a{
- text-decoration:none;
- color:inherit;
+    color:inherit;
+    text-decoration:none;
+}
+
+.hidden{
+    display:none!important;
 }
 
 .container{
- width:min(1180px,92%);
- margin:auto;
+    width:92%;
+    max-width:1200px;
+    margin:auto;
 }
 
 /* ================= NAV ================= */
 
 .navbar{
- position:fixed;
- top:0;
- left:0;
- right:0;
- height:72px;
- z-index:100;
- background:#060609dd;
- backdrop-filter:blur(20px);
- border-bottom:1px solid var(--border);
+    height:72px;
+    position:fixed;
+    left:0;
+    right:0;
+    top:0;
+    z-index:500;
+    background:rgba(5,5,7,.82);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid #ffffff0d;
 }
 
 .nav{
- height:100%;
- display:flex;
- align-items:center;
- justify-content:space-between;
+    height:100%;
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 }
 
 .logo{
- font-size:18px;
- font-weight:900;
- letter-spacing:-.5px;
+    font-size:18px;
+    font-weight:900;
+    letter-spacing:-.5px;
 }
 
 .logo span{
- color:var(--purple);
+    color:#8267ff;
 }
 
 .navlinks{
- display:flex;
- gap:28px;
- color:var(--muted);
- font-size:14px;
+    display:flex;
+    gap:28px;
+}
+
+.navlinks a{
+    color:#858590;
+    font-size:13px;
+    transition:.2s;
 }
 
 .navlinks a:hover{
- color:white;
+    color:#fff;
 }
 
 .btn{
- border:1px solid var(--border);
- background:#ffffff06;
- color:white;
- padding:11px 16px;
- border-radius:10px;
- transition:.2s;
+    border:1px solid #ffffff14;
+    background:#ffffff07;
+    color:#fff;
+    padding:11px 16px;
+    border-radius:11px;
+    transition:.2s;
 }
 
 .btn:hover{
- background:#ffffff0d;
- transform:translateY(-1px);
+    background:#ffffff10;
+    transform:translateY(-1px);
 }
 
-.primary{
- background:linear-gradient(135deg,#9075ff,#5d3ee4);
- border:0;
+.btn.primary{
+    border:0;
+    background:linear-gradient(135deg,#9479ff,#5c3ce3);
 }
+
+.btn.danger{
+    background:#ff496b12;
+    border-color:#ff496b30;
+    color:#ff7890;
+}
+
+.btn.small{
+    padding:7px 10px;
+    font-size:11px;
+}
+
+/* ================= HERO ================= */
 
 .hero{
- min-height:800px;
- display:flex;
- align-items:center;
- text-align:center;
- position:relative;
- overflow:hidden;
+    min-height:850px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    position:relative;
 }
 
 .hero:before{
- content:"";
- position:absolute;
- width:700px;
- height:700px;
- background:#7653ff;
- opacity:.12;
- filter:blur(150px);
- border-radius:50%;
- left:50%;
- top:0;
- transform:translateX(-50%);
+    content:"";
+    width:650px;
+    height:650px;
+    position:absolute;
+    border-radius:50%;
+    background:#704aff;
+    opacity:.12;
+    filter:blur(160px);
 }
 
 .hero-content{
- position:relative;
- z-index:2;
- width:100%;
+    position:relative;
+    z-index:2;
+    width:92%;
+    max-width:950px;
 }
 
 .badge{
- display:inline-block;
- padding:8px 13px;
- border:1px solid #8d75ff40;
- background:#8d75ff0d;
- border-radius:50px;
- color:#b8aaff;
- font-size:11px;
- font-weight:800;
- letter-spacing:1px;
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:50px;
+    background:#8064ff0c;
+    border:1px solid #8064ff25;
+    color:#ad9eff;
+    font-size:11px;
+    font-weight:800;
 }
 
 .hero h1{
- font-size:clamp(50px,8vw,90px);
- line-height:.95;
- letter-spacing:-6px;
- max-width:950px;
- margin:25px auto;
+    font-size:clamp(50px,8vw,92px);
+    line-height:.95;
+    letter-spacing:-5px;
+    margin:25px 0;
 }
 
 .gradient{
- background:linear-gradient(90deg,#fff,#a991ff);
- background-clip:text;
- -webkit-background-clip:text;
- color:transparent;
+    background:linear-gradient(90deg,#fff,#9d88ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
 }
 
 .hero p{
- max-width:650px;
- margin:auto;
- color:var(--muted);
- line-height:1.7;
- font-size:17px;
+    color:#858590;
+    max-width:650px;
+    margin:auto;
+    font-size:16px;
+    line-height:1.7;
 }
 
 .actions{
- display:flex;
- justify-content:center;
- gap:10px;
- margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:30px;
 }
 
 .stats{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px;
- margin-top:70px;
+    margin-top:65px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
 }
 
 .stat{
- padding:22px;
- border:1px solid var(--border);
- background:#ffffff05;
- border-radius:18px;
+    padding:22px;
+    border-radius:18px;
+    background:#ffffff04;
+    border:1px solid #ffffff0c;
 }
 
 .stat b{
- display:block;
- font-size:27px;
+    display:block;
+    font-size:27px;
 }
 
 .stat span{
- color:var(--muted);
- font-size:12px;
+    color:#777783;
+    font-size:11px;
 }
 
 /* ================= SECTIONS ================= */
 
 section{
- padding:100px 0;
+    padding:100px 0;
 }
 
 .eyebrow{
- color:#9b85ff;
- font-size:11px;
- font-weight:900;
- letter-spacing:2px;
+    color:#8064ff;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:2px;
 }
 
-.section-head{
- margin-bottom:30px;
+.section-title{
+    font-size:42px;
+    letter-spacing:-1.5px;
+    margin-top:8px;
 }
 
-.section-head h2{
- font-size:42px;
- letter-spacing:-2px;
- margin-top:7px;
-}
-
-.section-head p{
- color:var(--muted);
- margin-top:8px;
+.section-description{
+    color:#777783;
+    margin-top:8px;
 }
 
 .grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:16px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:30px;
 }
 
 .card{
- background:linear-gradient(180deg,#ffffff09,#ffffff04);
- border:1px solid var(--border);
- border-radius:20px;
+    border:1px solid #ffffff0d;
+    background:linear-gradient(180deg,#ffffff07,#ffffff03);
+    border-radius:20px;
 }
 
-/* ================= SERVICES ================= */
-
 .service{
- padding:26px;
- transition:.25s;
+    padding:25px;
+    transition:.25s;
 }
 
 .service:hover{
- transform:translateY(-5px);
- border-color:#8b72ff40;
+    transform:translateY(-5px);
+    border-color:#8064ff35;
 }
 
 .icon{
- width:50px;
- height:50px;
- display:grid;
- place-items:center;
- border-radius:14px;
- background:#8064ff12;
- border:1px solid #8064ff25;
- font-size:22px;
+    width:50px;
+    height:50px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    background:#8064ff10;
+    border:1px solid #8064ff20;
+    font-size:22px;
 }
 
 .service h3{
- margin-top:17px;
+    margin-top:17px;
 }
 
 .service p{
- color:var(--muted);
- font-size:13px;
- line-height:1.6;
- margin-top:7px;
+    color:#777783;
+    font-size:13px;
+    line-height:1.6;
+    margin-top:8px;
 }
 
 .price{
- font-size:29px;
- font-weight:900;
- margin:20px 0;
+    font-size:27px;
+    font-weight:900;
+    margin:20px 0;
 }
 
 .features{
- list-style:none;
- color:#bdbdc7;
- font-size:13px;
- margin-bottom:20px;
+    list-style:none;
+    color:#aaa;
+    font-size:12px;
+    margin-bottom:20px;
 }
 
 .features li{
- margin:8px 0;
+    margin:8px 0;
 }
 
 .features li:before{
- content:"✓";
- color:var(--green);
- margin-right:8px;
-}
-
-/* ================= ADMIN ================= */
-
-#admin{
- display:none;
-}
-
-#admin.active{
- display:block;
-}
-
-#site.hidden{
- display:none;
-}
-
-.admin-layout{
- min-height:100vh;
- display:flex;
- padding-top:72px;
-}
-
-.sidebar{
- width:240px;
- position:fixed;
- top:72px;
- bottom:0;
- left:0;
- padding:22px 15px;
- border-right:1px solid var(--border);
- background:#08080d;
-}
-
-.sidebar-title{
- color:var(--muted);
- font-size:10px;
- font-weight:800;
- letter-spacing:1.5px;
- margin:18px 10px 8px;
-}
-
-.side-btn{
- width:100%;
- display:flex;
- align-items:center;
- gap:11px;
- padding:12px;
- border:0;
- background:transparent;
- color:#8f8f9b;
- border-radius:10px;
- text-align:left;
- margin:3px 0;
-}
-
-.side-btn:hover,
-.side-btn.active{
- background:#ffffff09;
- color:white;
-}
-
-.side-btn.active{
- box-shadow:inset 2px 0 var(--purple);
-}
-
-.admin-content{
- margin-left:240px;
- width:calc(100% - 240px);
- padding:35px;
-}
-
-.admin-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:28px;
-}
-
-.admin-header h1{
- font-size:30px;
- letter-spacing:-1px;
-}
-
-.admin-header p{
- color:var(--muted);
- font-size:13px;
- margin-top:4px;
-}
-
-/* ================= DASHBOARD ================= */
-
-.metric-grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:14px;
-}
-
-.metric{
- padding:20px;
-}
-
-.metric-top{
- display:flex;
- justify-content:space-between;
- color:var(--muted);
- font-size:12px;
-}
-
-.metric-value{
- font-size:28px;
- font-weight:900;
- margin-top:10px;
-}
-
-.metric-change{
- color:var(--green);
- font-size:11px;
- margin-top:6px;
-}
-
-.dashboard-grid{
- display:grid;
- grid-template-columns:2fr 1fr;
- gap:14px;
- margin-top:14px;
-}
-
-.panel{
- padding:22px;
-}
-
-.panel-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:18px;
-}
-
-.panel-head h3{
- font-size:15px;
-}
-
-/* ================= CHART ================= */
-
-.chart{
- height:260px;
- display:flex;
- align-items:end;
- gap:10px;
- padding-top:20px;
-}
-
-.bar{
- flex:1;
- min-width:10px;
- background:linear-gradient(to top,#6547dc,#9a82ff);
- border-radius:7px 7px 2px 2px;
- opacity:.85;
- position:relative;
-}
-
-.bar span{
- position:absolute;
- bottom:-23px;
- width:100%;
- text-align:center;
- font-size:10px;
- color:var(--muted);
-}
-
-/* ================= TABLE ================= */
-
-.toolbar{
- display:flex;
- gap:8px;
- margin-bottom:16px;
-}
-
-.search{
- flex:1;
-}
-
-.input,
-select,
-textarea{
- width:100%;
- background:#08080d;
- color:white;
- border:1px solid var(--border);
- padding:12px;
- border-radius:10px;
-}
-
-.table-wrap{
- overflow:auto;
-}
-
-table{
- width:100%;
- border-collapse:collapse;
- min-width:800px;
-}
-
-th{
- color:#666674;
- font-size:11px;
- font-weight:600;
- text-align:left;
- padding:13px;
- border-bottom:1px solid var(--border);
-}
-
-td{
- padding:14px 13px;
- border-bottom:1px solid #ffffff08;
- font-size:12px;
-}
-
-.customer{
- display:flex;
- align-items:center;
- gap:10px;
-}
-
-.avatar{
- width:32px;
- height:32px;
- border-radius:10px;
- display:grid;
- place-items:center;
- background:#8064ff18;
- color:#b8aaff;
- font-weight:800;
-}
-
-.status{
- display:inline-flex;
- padding:5px 9px;
- border-radius:30px;
- font-size:10px;
- font-weight:700;
-}
-
-.status.completed{
- background:#45e39a14;
- color:var(--green);
-}
-
-.status.pending{
- background:#ffc45b14;
- color:var(--yellow);
-}
-
-.status.cancelled{
- background:#ff668014;
- color:var(--red);
+    content:"✓";
+    color:#55e39d;
+    margin-right:8px;
 }
 
 /* ================= MODAL ================= */
 
 .modal{
- position:fixed;
- inset:0;
- z-index:1000;
- display:none;
- align-items:center;
- justify-content:center;
- padding:20px;
- background:#000c;
- backdrop-filter:blur(10px);
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:#000d;
+    backdrop-filter:blur(15px);
 }
 
 .modal.show{
- display:flex;
+    display:flex;
 }
 
 .modal-box{
- width:min(700px,100%);
- max-height:90vh;
- overflow:auto;
- background:#0c0c12;
- border:1px solid var(--border);
- border-radius:20px;
- padding:25px;
+    width:min(900px,100%);
+    max-height:90vh;
+    overflow:auto;
+    padding:25px;
+    background:#0b0b10;
+    border:1px solid #ffffff12;
+    border-radius:24px;
+    box-shadow:0 30px 100px #000;
 }
 
 .modal-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
 }
 
 .close{
- width:34px;
- height:34px;
- background:#ffffff07;
- color:white;
- border:1px solid var(--border);
- border-radius:9px;
+    width:35px;
+    height:35px;
+    border-radius:9px;
+    color:#fff;
+    background:#ffffff08;
+    border:1px solid #ffffff12;
+}
+
+/* ================= CHECKOUT ================= */
+
+.checkout-grid{
+    display:grid;
+    grid-template-columns:1.25fr .75fr;
+    gap:18px;
+}
+
+.panel{
+    padding:22px;
+    background:#ffffff04;
+    border:1px solid #ffffff0d;
+    border-radius:18px;
 }
 
 .field{
- margin-bottom:14px;
+    margin-top:15px;
 }
 
 .field label{
- display:block;
- color:#aaa;
- font-size:11px;
- margin-bottom:6px;
+    display:block;
+    margin-bottom:6px;
+    color:#92929d;
+    font-size:11px;
 }
 
-.notice{
- padding:13px;
- background:#ffffff05;
- border:1px solid var(--border);
- border-radius:10px;
- color:var(--muted);
- font-size:12px;
- margin-bottom:15px;
+.input{
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    background:#07070a;
+    border:1px solid #ffffff12;
+    color:#fff;
 }
 
-/* ================= ORDER DETAIL ================= */
-
-.order-info{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin-bottom:20px;
+.input:focus{
+    outline:none;
+    border-color:#8064ff;
 }
 
-.info-box{
- padding:14px;
- background:#ffffff04;
- border:1px solid var(--border);
- border-radius:10px;
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
 }
 
-.info-box span{
- color:var(--muted);
- font-size:10px;
- display:block;
+.methods{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
 }
 
-.info-box b{
- display:block;
- margin-top:4px;
+.method{
+    padding:14px;
+    text-align:left;
+    color:#fff;
+    background:#07070a;
+    border:1px solid #ffffff12;
+    border-radius:11px;
 }
 
-.order-product{
- display:flex;
- justify-content:space-between;
- padding:14px 0;
- border-bottom:1px solid var(--border);
+.method.active{
+    border-color:#8064ff;
+    background:#8064ff10;
 }
 
-/* ================= TOAST ================= */
-
-#toast{
- position:fixed;
- right:20px;
- bottom:20px;
- z-index:3000;
- background:#15151d;
- border:1px solid var(--border);
- padding:13px 17px;
- border-radius:11px;
- display:none;
+.pay-btn{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border:0;
+    border-radius:12px;
+    color:#fff;
+    font-weight:900;
+    background:linear-gradient(135deg,#9479ff,#5c3ce3);
 }
 
-#toast.show{
- display:block;
+.summary-item{
+    padding:13px 0;
+    border-bottom:1px solid #ffffff0b;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:13px;
 }
 
-/* ================= MOBILE ================= */
-
-@media(max-width:900px){
-
-.navlinks{
- display:none;
+.total{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:22px;
+    font-size:24px;
+    font-weight:900;
 }
 
-.stats,
-.grid,
-.metric-grid{
- grid-template-columns:1fr 1fr;
+.muted{
+    color:#777783;
+    font-size:11px;
+}
+
+.empty{
+    padding:40px;
+    text-align:center;
+    color:#666672;
+}
+
+/* ================= ADMIN ================= */
+
+#admin{
+    display:none;
+    min-height:100vh;
+    background:#060609;
+}
+
+.admin-layout{
+    padding-top:72px;
+    display:flex;
 }
 
 .sidebar{
- width:70px;
-}
-
-.sidebar .side-text,
-.sidebar-title{
- display:none;
+    position:fixed;
+    left:0;
+    top:72px;
+    bottom:0;
+    width:230px;
+    padding:18px 13px;
+    background:#08080c;
+    border-right:1px solid #ffffff0c;
 }
 
 .side-btn{
- justify-content:center;
+    width:100%;
+    padding:13px;
+    border:0;
+    background:transparent;
+    color:#858590;
+    text-align:left;
+    border-radius:10px;
+    margin:2px 0;
+}
+
+.side-btn:hover,
+.side-btn.active{
+    background:#ffffff08;
+    color:#fff;
 }
 
 .admin-content{
- margin-left:70px;
- width:calc(100% - 70px);
- padding:20px;
+    margin-left:230px;
+    width:calc(100% - 230px);
+    padding:30px;
+}
+
+.admin-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.admin-header h1{
+    font-size:30px;
+}
+
+.metric-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.metric{
+    padding:20px;
+}
+
+.metric-title{
+    color:#777783;
+    font-size:11px;
+}
+
+.metric-value{
+    margin-top:10px;
+    font-size:28px;
+    font-weight:900;
 }
 
 .dashboard-grid{
- grid-template-columns:1fr;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:14px;
+    margin-top:14px;
 }
+
+.panel-title{
+    font-size:15px;
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+.table-wrap{
+    overflow:auto;
+}
+
+table{
+    width:100%;
+    min-width:750px;
+    border-collapse:collapse;
+}
+
+th{
+    padding:11px;
+    text-align:left;
+    color:#666672;
+    font-size:10px;
+    border-bottom:1px solid #ffffff0c;
+}
+
+td{
+    padding:13px 11px;
+    font-size:12px;
+    border-bottom:1px solid #ffffff07;
+}
+
+.status{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:10px;
+}
+
+.status.pending{
+    color:#ffc45d;
+    background:#ffc45d12;
+}
+
+.status.paid{
+    color:#55e39d;
+    background:#55e39d12;
+}
+
+.status.cancelled{
+    color:#ff6980;
+    background:#ff698012;
+}
+
+.product-admin{
+    display:grid;
+    grid-template-columns:60px 1fr auto;
+    gap:15px;
+    align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid #ffffff0b;
+}
+
+.product-admin-icon{
+    width:50px;
+    height:50px;
+    display:grid;
+    place-items:center;
+    background:#8064ff10;
+    border:1px solid #8064ff20;
+    border-radius:12px;
+    font-size:20px;
+}
+
+.product-admin-actions{
+    display:flex;
+    gap:7px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.form-grid .full{
+    grid-column:1/-1;
+}
+
+/* ================= ADMINS ================= */
+
+.admin-user-card{
+    display:grid;
+    grid-template-columns:55px 1fr auto;
+    gap:15px;
+    align-items:center;
+    padding:17px 0;
+    border-bottom:1px solid #ffffff0b;
+}
+
+.admin-user-icon{
+    width:50px;
+    height:50px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    background:#8064ff10;
+    border:1px solid #8064ff20;
+    font-size:21px;
+}
+
+.admin-user-name{
+    font-weight:800;
+}
+
+.admin-user-meta{
+    color:#777783;
+    font-size:11px;
+    margin-top:5px;
+}
+
+.admin-user-actions{
+    display:flex;
+    gap:7px;
+}
+
+.admin-badge{
+    display:inline-block;
+    margin-left:7px;
+    padding:4px 8px;
+    border-radius:20px;
+    color:#ad9eff;
+    background:#8064ff12;
+    border:1px solid #8064ff20;
+    font-size:9px;
+}
+
+/* ================= SUCCESS ================= */
+
+.success{
+    text-align:center;
+    padding:50px 20px;
+}
+
+.success-icon{
+    width:70px;
+    height:70px;
+    display:grid;
+    place-items:center;
+    margin:0 auto 20px;
+    border-radius:50%;
+    color:#55e39d;
+    background:#55e39d12;
+    border:1px solid #55e39d35;
+    font-size:30px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .navlinks{
+        display:none;
+    }
+
+    .grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stats,
+    .metric-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .checkout-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        width:65px;
+    }
+
+    .side-text{
+        display:none;
+    }
+
+    .admin-content{
+        margin-left:65px;
+        width:calc(100% - 65px);
+    }
 
 }
 
 @media(max-width:600px){
 
-.hero h1{
- letter-spacing:-3px;
-}
+    .grid,
+    .stats,
+    .metric-grid,
+    .form-grid,
+    .row,
+    .methods{
+        grid-template-columns:1fr;
+    }
 
-.stats,
-.grid,
-.metric-grid{
- grid-template-columns:1fr;
-}
+    .hero h1{
+        letter-spacing:-3px;
+    }
 
-.actions{
- flex-direction:column;
-}
+    .actions{
+        flex-direction:column;
+    }
 
-.order-info{
- grid-template-columns:1fr;
-}
+    .admin-content{
+        padding:18px;
+    }
 
-.admin-header{
- align-items:flex-start;
- gap:10px;
- flex-direction:column;
-}
+    .product-admin{
+        grid-template-columns:45px 1fr;
+    }
+
+    .product-admin-actions{
+        grid-column:1/-1;
+    }
+
+    .admin-user-card{
+        grid-template-columns:45px 1fr;
+    }
+
+    .admin-user-actions{
+        grid-column:1/-1;
+    }
 
 }
 </style>
@@ -743,14 +788,15 @@ td{
 
 <body>
 
-<!-- =========================================================
+<!-- =====================================================
      PUBLIC WEBSITE
-========================================================= -->
+===================================================== -->
 
 <div id="site">
 
 <header class="navbar">
-<div class="container nav">
+
+<div class="nav">
 
 <div class="logo">
 YUSEINOV <span>MARKETING</span>
@@ -758,46 +804,52 @@ YUSEINOV <span>MARKETING</span>
 
 <nav class="navlinks">
 <a href="#services">Services</a>
-<a href="#portfolio">Portfolio</a>
+<a href="#about">About</a>
 <a href="#contact">Contact</a>
 </nav>
 
 <button class="btn" onclick="openCart()">
-🛒 <span id="cartCount">0</span>
+🛒 Cart (<span id="cartCount">0</span>)
 </button>
 
 </div>
+
 </header>
+
 
 <section class="hero">
 
-<div class="hero-content container">
+<div class="hero-content">
 
 <div class="badge">
 ✦ YUSEINOV MARKETING AGENCY
 </div>
 
 <h1>
-We build brands that
-<span class="gradient">get noticed.</span>
+Grow your brand.
+<br>
+<span class="gradient">Build your future.</span>
 </h1>
 
 <p>
-Modern marketing, content, branding and digital strategy
-for businesses and creators that want to grow.
+Modern marketing solutions, creative content and digital
+strategies designed for businesses that want to grow.
 </p>
 
 <div class="actions">
+
 <a href="#services" class="btn primary">
 Explore Services
 </a>
 
 <a href="#contact" class="btn">
-Start a Project
+Contact Us
 </a>
+
 </div>
 
 <div class="stats">
+
 <div class="stat">
 <b>100+</b>
 <span>Projects</span>
@@ -817,89 +869,105 @@ Start a Project
 <b>6+</b>
 <span>Services</span>
 </div>
+
 </div>
 
 </div>
 
 </section>
+
 
 <section id="services">
+
 <div class="container">
 
-<div class="section-head">
-<div class="eyebrow">SERVICES</div>
-<h2>Everything your brand needs.</h2>
-<p>Professional services designed around growth.</p>
+<div class="eyebrow">
+OUR SERVICES
 </div>
 
-<div id="servicesGrid" class="grid"></div>
+<h2 class="section-title">
+Choose your service.
+</h2>
+
+<p class="section-description">
+Everything your business needs to grow online.
+</p>
+
+<div class="grid" id="servicesGrid"></div>
 
 </div>
+
 </section>
 
-<section id="portfolio">
+
+<section id="about">
+
 <div class="container">
 
-<div class="section-head">
-<div class="eyebrow">PORTFOLIO</div>
-<h2>Creative work. Real impact.</h2>
+<div class="eyebrow">
+ABOUT YUSEINOV
 </div>
 
-<div class="grid">
+<h2 class="section-title">
+Marketing made simple.
+</h2>
 
-<div class="card service">
-<div class="icon">📱</div>
-<h3>Social Growth</h3>
-<p>Strategy and content designed for modern social platforms.</p>
-</div>
+<p class="section-description"
+style="max-width:700px;line-height:1.8">
 
-<div class="card service">
-<div class="icon">🎨</div>
-<h3>Brand Identity</h3>
-<p>Visual systems that make brands recognizable.</p>
-</div>
+Yuseinov Marketing Agency focuses on modern digital
+marketing, content creation, branding and growth strategies.
 
-<div class="card service">
-<div class="icon">🚀</div>
-<h3>Digital Strategy</h3>
-<p>Clear growth plans built around your goals.</p>
-</div>
+</p>
 
 </div>
-</div>
+
 </section>
+
 
 <section id="contact">
+
 <div class="container">
 
-<div class="section-head">
-<div class="eyebrow">CONTACT</div>
-<h2>Let's build something.</h2>
-<p>Send us a message and we'll get back to you.</p>
+<div class="eyebrow">
+CONTACT
 </div>
 
-<div class="card panel">
+<h2 class="section-title">
+Let's work together.
+</h2>
+
+<div class="card" style="padding:25px;margin-top:25px">
 
 <form onsubmit="sendMessage(event)">
 
-<div class="order-info">
+<div class="row">
 
 <div class="field">
-<label>Full Name</label>
-<input class="input" id="contactName" required>
+<label>Name</label>
+<input id="contactName" class="input" required>
 </div>
 
 <div class="field">
 <label>Email</label>
-<input class="input" id="contactEmail" type="email" required>
+<input id="contactEmail" class="input" type="email" required>
 </div>
 
 </div>
 
 <div class="field">
+
 <label>Message</label>
-<textarea id="contactMessage" rows="6" required></textarea>
+
+<textarea
+id="contactMessage"
+class="input"
+rows="6"
+required></textarea>
+
 </div>
+
+<br>
 
 <button class="btn primary">
 Send Message
@@ -910,38 +978,38 @@ Send Message
 </div>
 
 </div>
+
 </section>
 
 </div>
 
 
-<!-- =========================================================
-     ADMIN
-========================================================= -->
+<!-- =====================================================
+     ADMIN PANEL
+===================================================== -->
 
 <div id="admin">
 
 <header class="navbar">
 
-<div class="container nav">
+<div class="nav">
 
 <div class="logo">
 YUSEINOV <span>ADMIN</span>
 </div>
 
-<div>
-<button class="btn" onclick="logout()">Logout</button>
-</div>
+<button class="btn" onclick="logout()">
+Logout
+</button>
 
 </div>
 
 </header>
 
+
 <div class="admin-layout">
 
 <aside class="sidebar">
-
-<div class="sidebar-title">MAIN</div>
 
 <button class="side-btn active"
 onclick="showAdminPage('dashboard',this)">
@@ -954,15 +1022,8 @@ onclick="showAdminPage('orders',this)">
 </button>
 
 <button class="side-btn"
-onclick="showAdminPage('customers',this)">
-👥 <span class="side-text">Customers</span>
-</button>
-
-<div class="sidebar-title">MANAGEMENT</div>
-
-<button class="side-btn"
 onclick="showAdminPage('products',this)">
-🛍️ <span class="side-text">Services</span>
+🛍️ <span class="side-text">Products</span>
 </button>
 
 <button class="side-btn"
@@ -970,101 +1031,108 @@ onclick="showAdminPage('messages',this)">
 💬 <span class="side-text">Messages</span>
 </button>
 
+<!-- НОВА СЕКЦИЯ -->
+
+<button class="side-btn"
+onclick="showAdminPage('admins',this)">
+👑 <span class="side-text">Admins</span>
+</button>
+
 </aside>
 
 
 <main class="admin-content">
+
 
 <!-- DASHBOARD -->
 
 <div id="page-dashboard">
 
 <div class="admin-header">
+
 <div>
 <h1>Dashboard</h1>
-<p>Overview of your Yuseinov Marketing Agency.</p>
+<p class="muted">
+Yuseinov Marketing Agency
+</p>
 </div>
 
-<button class="btn" onclick="refreshAdmin()">
+<button class="btn"
+onclick="renderAdmin()">
 ↻ Refresh
 </button>
+
 </div>
+
 
 <div class="metric-grid">
 
 <div class="card metric">
-<div class="metric-top">
-<span>Total Revenue</span>
-<span>💰</span>
+<div class="metric-title">
+Revenue
 </div>
-<div class="metric-value" id="totalRevenue">€0.00</div>
-<div class="metric-change">All time</div>
+<div class="metric-value"
+id="adminRevenue">
+€0.00
 </div>
-
-<div class="card metric">
-<div class="metric-top">
-<span>Total Orders</span>
-<span>📦</span>
-</div>
-<div class="metric-value" id="totalOrders">0</div>
-<div class="metric-change">All orders</div>
 </div>
 
 <div class="card metric">
-<div class="metric-top">
-<span>Customers</span>
-<span>👥</span>
+<div class="metric-title">
+Orders
 </div>
-<div class="metric-value" id="totalCustomers">0</div>
-<div class="metric-change">Unique customers</div>
+<div class="metric-value"
+id="adminOrders">
+0
+</div>
 </div>
 
 <div class="card metric">
-<div class="metric-top">
-<span>Avg. Order</span>
-<span>📈</span>
+<div class="metric-title">
+Customers
 </div>
-<div class="metric-value" id="averageOrder">€0.00</div>
-<div class="metric-change">Average value</div>
+<div class="metric-value"
+id="adminCustomers">
+0
+</div>
+</div>
+
+<div class="card metric">
+<div class="metric-title">
+Products
+</div>
+<div class="metric-value"
+id="adminProducts">
+0
+</div>
 </div>
 
 </div>
+
 
 <div class="dashboard-grid">
 
 <div class="card panel">
 
-<div class="panel-head">
-<h3>Revenue Overview</h3>
-<span class="muted">Recent orders</span>
+<div class="panel-title">
+Recent Orders
 </div>
 
-<div class="chart" id="revenueChart"></div>
+<div id="recentOrders"
+class="table-wrap"></div>
 
 </div>
+
 
 <div class="card panel">
 
-<div class="panel-head">
-<h3>Top Services</h3>
+<div class="panel-title">
+Top Products
 </div>
 
-<div id="topServices"></div>
+<div id="topProducts"></div>
 
 </div>
-
-</div>
-
-<div class="card panel" style="margin-top:14px">
-
-<div class="panel-head">
-<h3>Recent Orders</h3>
-<button class="btn" onclick="showAdminPage('orders')">
-View All
-</button>
-</div>
-
-<div id="recentOrders" class="table-wrap"></div>
 
 </div>
 
@@ -1073,70 +1141,31 @@ View All
 
 <!-- ORDERS -->
 
-<div id="page-orders" style="display:none">
+<div id="page-orders" class="hidden">
 
 <div class="admin-header">
+
 <div>
 <h1>Orders</h1>
-<p>Manage all customer orders.</p>
+<p class="muted">
+Manage customer orders.
+</p>
 </div>
+
 </div>
 
 <div class="card panel">
 
-<div class="toolbar">
-
 <input
-class="input search"
 id="orderSearch"
-placeholder="Search by order ID, customer or email..."
+class="input"
+placeholder="Search order, name or email..."
 oninput="renderOrders()">
 
-<select
-class="input"
-id="orderStatus"
-onchange="renderOrders()">
+<br><br>
 
-<option value="">All Statuses</option>
-<option>Pending</option>
-<option>Completed</option>
-<option>Cancelled</option>
-
-</select>
-
-</div>
-
-<div id="ordersTable" class="table-wrap"></div>
-
-</div>
-
-</div>
-
-
-<!-- CUSTOMERS -->
-
-<div id="page-customers" style="display:none">
-
-<div class="admin-header">
-<div>
-<h1>Customers</h1>
-<p>Customer database and order history.</p>
-</div>
-</div>
-
-<div class="card panel">
-
-<div class="toolbar">
-
-<input
-class="input"
-id="customerSearch"
-placeholder="Search customers..."
-oninput="renderCustomers()">
-
-</div>
-
-<div id="customersTable" class="table-wrap"></div>
+<div id="ordersTable"
+class="table-wrap"></div>
 
 </div>
 
@@ -1145,24 +1174,30 @@ oninput="renderCustomers()">
 
 <!-- PRODUCTS -->
 
-<div id="page-products" style="display:none">
+<div id="page-products" class="hidden">
 
 <div class="admin-header">
 
 <div>
-<h1>Services</h1>
-<p>Manage your marketing services and prices.</p>
+<h1>Products</h1>
+<p class="muted">
+Add, edit or delete your services.
+</p>
 </div>
 
-<button class="btn primary" onclick="newService()">
-+ New Service
+<button class="btn primary"
+onclick="openProductEditor()">
+
++ Add Product
+
 </button>
 
 </div>
 
+
 <div class="card panel">
 
-<div id="servicesAdmin"></div>
+<div id="productsAdmin"></div>
 
 </div>
 
@@ -1171,13 +1206,15 @@ oninput="renderCustomers()">
 
 <!-- MESSAGES -->
 
-<div id="page-messages" style="display:none">
+<div id="page-messages" class="hidden">
 
 <div class="admin-header">
 
 <div>
 <h1>Messages</h1>
-<p>Messages received from your website.</p>
+<p class="muted">
+Customer messages.
+</p>
 </div>
 
 </div>
@@ -1186,6 +1223,47 @@ oninput="renderCustomers()">
 
 </div>
 
+
+<!-- =====================================================
+     ADMINS
+===================================================== -->
+
+<div id="page-admins" class="hidden">
+
+<div class="admin-header">
+
+<div>
+<h1>Admins</h1>
+
+<p class="muted">
+Manage who has access to the admin panel.
+</p>
+
+</div>
+
+<button class="btn primary"
+onclick="openAdminForm()">
+
++ Give Admin
+
+</button>
+
+</div>
+
+
+<div class="card panel">
+
+<div class="panel-title">
+Administrator Accounts
+</div>
+
+<div id="adminsList"></div>
+
+</div>
+
+</div>
+
+
 </main>
 
 </div>
@@ -1193,17 +1271,24 @@ oninput="renderCustomers()">
 </div>
 
 
-<!-- MODAL -->
+<!-- =====================================================
+     MODAL
+===================================================== -->
 
-<div id="modal" class="modal">
+<div class="modal" id="modal">
 
 <div class="modal-box">
 
 <div class="modal-head">
 
-<h2 id="modalTitle"></h2>
+<h2 id="modalTitle">
+Yuseinov
+</h2>
 
-<button class="close" onclick="closeModal()">×</button>
+<button class="close"
+onclick="closeModal()">
+×
+</button>
 
 </div>
 
@@ -1213,16 +1298,14 @@ oninput="renderCustomers()">
 
 </div>
 
-<div id="toast"></div>
-
 
 <script>
 
-/* =========================================================
+/* =====================================================
    DATABASE
-   ========================================================= */
+===================================================== */
 
-const DEFAULT_SERVICES=[
+const defaultProducts = [
 
 {
 id:1,
@@ -1230,34 +1313,50 @@ name:"Social Media Management",
 icon:"📱",
 description:"Complete social media management for your brand.",
 price:99,
-features:["Content calendar","Posting","Analytics"]
+features:[
+"Content planning",
+"Posting",
+"Analytics"
+]
 },
 
 {
 id:2,
 name:"Content Creation",
 icon:"🎬",
-description:"Professional short-form content for social platforms.",
+description:"Professional content for modern social platforms.",
 price:79,
-features:["Creative concepts","Editing","Content strategy"]
+features:[
+"Creative concepts",
+"Editing",
+"Short-form content"
+]
 },
 
 {
 id:3,
 name:"Branding & Design",
 icon:"🎨",
-description:"Modern visual identity and brand design.",
+description:"Build a professional and recognizable visual identity.",
 price:149,
-features:["Brand identity","Social assets","Creative direction"]
+features:[
+"Logo",
+"Brand identity",
+"Social assets"
+]
 },
 
 {
 id:4,
 name:"TikTok Growth",
 icon:"🚀",
-description:"Growth strategy focused on TikTok.",
+description:"Growth strategy and content planning for TikTok.",
 price:89,
-features:["Growth strategy","Content ideas","Analytics"]
+features:[
+"Growth strategy",
+"Content ideas",
+"Analytics"
+]
 },
 
 {
@@ -1266,137 +1365,185 @@ name:"Website Development",
 icon:"💻",
 description:"Modern responsive websites for businesses.",
 price:249,
-features:["UI design","Responsive website","Optimization"]
+features:[
+"Modern design",
+"Responsive",
+"Optimization"
+]
 },
 
 {
 id:6,
 name:"Marketing Strategy",
 icon:"📈",
-description:"A custom marketing strategy for your business.",
+description:"A custom marketing strategy built around your goals.",
 price:129,
-features:["Research","Growth strategy","Roadmap"]
+features:[
+"Research",
+"Strategy",
+"Growth roadmap"
+]
 }
 
 ];
 
-let services=
-JSON.parse(localStorage.getItem("YM_SERVICES")) ||
-DEFAULT_SERVICES;
 
-let orders=
-JSON.parse(localStorage.getItem("YM_ORDERS")) ||
-[];
+/*
+=======================================================
+ADMIN DATABASE
+=======================================================
 
-let messages=
-JSON.parse(localStorage.getItem("YM_MESSAGES")) ||
-[];
+Главният админ остава:
 
-let cart=
-JSON.parse(localStorage.getItem("YM_CART")) ||
-[];
+Username: admin
+Password: yuseinov2026
+
+Всички админи, които добавиш от панела,
+се записват тук.
+*/
+
+const defaultAdmins = [
+
+{
+id:"main-admin",
+username:"admin",
+password:"yuseinov2026",
+role:"Owner",
+createdAt:new Date().toISOString(),
+protected:true
+}
+
+];
 
 
-function saveDB(){
+let products =
+JSON.parse(
+localStorage.getItem("YMA_PRODUCTS")
+) || defaultProducts;
+
+
+let orders =
+JSON.parse(
+localStorage.getItem("YMA_ORDERS")
+) || [];
+
+
+let messages =
+JSON.parse(
+localStorage.getItem("YMA_MESSAGES")
+) || [];
+
+
+let cart =
+JSON.parse(
+localStorage.getItem("YMA_CART")
+) || [];
+
+
+let admins =
+JSON.parse(
+localStorage.getItem("YMA_ADMINS")
+) || defaultAdmins;
+
+
+/* =====================================================
+   SAVE
+===================================================== */
+
+function save(){
 
 localStorage.setItem(
-"YM_SERVICES",
-JSON.stringify(services)
+"YMA_PRODUCTS",
+JSON.stringify(products)
 );
 
 localStorage.setItem(
-"YM_ORDERS",
+"YMA_ORDERS",
 JSON.stringify(orders)
 );
 
 localStorage.setItem(
-"YM_MESSAGES",
+"YMA_MESSAGES",
 JSON.stringify(messages)
 );
 
 localStorage.setItem(
-"YM_CART",
+"YMA_CART",
 JSON.stringify(cart)
 );
 
-}
-
-
-/* =========================================================
-   HELPERS
-========================================================= */
-
-function money(value){
-
-return "€"+
-Number(value).toLocaleString(
-"en-US",
-{
-minimumFractionDigits:2,
-maximumFractionDigits:2
-}
+localStorage.setItem(
+"YMA_ADMINS",
+JSON.stringify(admins)
 );
 
 }
 
-function escapeHTML(text){
 
-return String(text)
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
+/* =====================================================
+   HELPERS
+===================================================== */
 
-}
+function money(value){
 
-function toast(text){
-
-const t=document.getElementById("toast");
-
-t.textContent=text;
-t.classList.add("show");
-
-setTimeout(()=>{
-t.classList.remove("show");
-},2200);
+return "€"+Number(value).toFixed(2);
 
 }
 
 
-/* =========================================================
-   WEBSITE
-========================================================= */
+function esc(value){
 
-function renderServices(){
+return String(value)
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
 
-const grid=
+}
+
+
+/* =====================================================
+   PUBLIC PRODUCTS
+===================================================== */
+
+function renderProducts(){
+
+const grid =
 document.getElementById("servicesGrid");
 
-grid.innerHTML=services.map(s=>`
+grid.innerHTML =
+products.map(product=>`
 
 <div class="card service">
 
-<div class="icon">${s.icon}</div>
+<div class="icon">
+${product.icon}
+</div>
 
-<h3>${escapeHTML(s.name)}</h3>
+<h3>
+${esc(product.name)}
+</h3>
 
-<p>${escapeHTML(s.description)}</p>
+<p>
+${esc(product.description)}
+</p>
 
 <div class="price">
-${money(s.price)}
+${money(product.price)}
 </div>
 
 <ul class="features">
 
-${s.features.map(f=>`
-<li>${escapeHTML(f)}</li>
+${product.features.map(feature=>`
+<li>${esc(feature)}</li>
 `).join("")}
 
 </ul>
 
-<button class="btn primary"
-onclick="addToCart(${s.id})">
+<button
+class="btn primary"
+onclick="addToCart(${product.id})">
 
 Add to Cart
 
@@ -1411,30 +1558,39 @@ updateCart();
 }
 
 
+/* =====================================================
+   CART
+===================================================== */
+
 function addToCart(id){
 
-const service=
-services.find(s=>s.id===id);
+const product =
+products.find(x=>x.id===id);
 
-if(!service)return;
+if(!product)return;
 
-const existing=
+const existing =
 cart.find(x=>x.id===id);
 
-if(existing)
+if(existing){
+
 existing.quantity++;
-else
+
+}else{
+
 cart.push({
-id:service.id,
-name:service.name,
-price:service.price,
+
+id:product.id,
+name:product.name,
+price:Number(product.price),
 quantity:1
+
 });
 
-saveDB();
-updateCart();
+}
 
-toast("Service added to cart");
+save();
+updateCart();
 
 }
 
@@ -1442,9 +1598,10 @@ toast("Service added to cart");
 function updateCart(){
 
 document.getElementById("cartCount")
-.textContent=
+.textContent =
 cart.reduce(
-(sum,item)=>sum+item.quantity,0
+(total,item)=>total+item.quantity,
+0
 );
 
 }
@@ -1455,187 +1612,463 @@ function openCart(){
 document.getElementById("modalTitle")
 .textContent="Shopping Cart";
 
-let content="";
-
 if(!cart.length){
 
-content=`
-<div style="padding:40px;text-align:center;color:#777">
+document.getElementById("modalContent")
+.innerHTML=`
+
+<div class="empty">
 Your cart is empty.
 </div>
+
 `;
 
-}else{
+openModal();
+return;
 
-content=cart.map((item,index)=>`
+}
 
-<div class="order-product">
+let total=0;
+
+let html="";
+
+cart.forEach((item,index)=>{
+
+const subtotal =
+item.price*item.quantity;
+
+total+=subtotal;
+
+html+=`
+
+<div class="summary-item">
 
 <div>
-<b>${escapeHTML(item.name)}</b>
-<div class="muted">
-${money(item.price)} × ${item.quantity}
-</div>
+
+<b>${esc(item.name)}</b>
+
+<br>
+
+<span class="muted">
+€${item.price.toFixed(2)}
+× ${item.quantity}
+</span>
+
 </div>
 
 <div>
-<button class="btn"
-onclick="changeCart(${index},-1)">−</button>
 
-<button class="btn"
-onclick="changeCart(${index},1)">+</button>
+<button
+class="btn small"
+onclick="changeQuantity(${index},-1)">
+−
+</button>
+
+<button
+class="btn small"
+onclick="changeQuantity(${index},1)">
++
+</button>
+
 </div>
 
 </div>
 
-`).join("");
+`;
 
-const total=
-cart.reduce(
-(sum,x)=>sum+x.price*x.quantity,0
-);
+});
 
-content+=`
 
-<div style="
-display:flex;
-justify-content:space-between;
-font-size:20px;
-font-weight:900;
-margin:22px 0">
+html+=`
+
+<div class="total">
 
 <span>Total</span>
-<span>${money(total)}</span>
+
+<strong>
+${money(total)}
+</strong>
 
 </div>
 
 <button
-class="btn primary"
-style="width:100%"
-onclick="checkout()">
+class="pay-btn"
+onclick="openCheckout()">
 
-Continue to Checkout
+Continue to Yuseinov Pay
 
 </button>
+
 `;
 
-}
-
 document.getElementById("modalContent")
-.innerHTML=content;
+.innerHTML=html;
 
 openModal();
 
 }
 
 
-function changeCart(index,amount){
+function changeQuantity(index,value){
 
-cart[index].quantity+=amount;
+cart[index].quantity+=value;
 
-if(cart[index].quantity<=0)
+if(cart[index].quantity<=0){
+
 cart.splice(index,1);
 
-saveDB();
+}
 
+save();
 updateCart();
 openCart();
 
 }
 
 
-/* =========================================================
+/* =====================================================
    CHECKOUT
-========================================================= */
+===================================================== */
 
-function checkout(){
+let paymentMethod="card";
+
+
+function openCheckout(){
+
+if(!cart.length)return;
+
+let total=0;
+
+let itemsHTML="";
+
+cart.forEach(item=>{
+
+const subtotal =
+item.price*item.quantity;
+
+total+=subtotal;
+
+itemsHTML+=`
+
+<div class="summary-item">
+
+<span>
+${esc(item.name)}
+× ${item.quantity}
+</span>
+
+<b>
+${money(subtotal)}
+</b>
+
+</div>
+
+`;
+
+});
+
 
 document.getElementById("modalTitle")
-.textContent="Checkout";
+.textContent="Yuseinov Pay";
+
 
 document.getElementById("modalContent")
 .innerHTML=`
 
-<div class="notice">
-Enter your information to create the order.
-</div>
+<div class="checkout-grid">
 
-<form onsubmit="createOrder(event)">
+<div class="panel">
 
-<div class="order-info">
+<h2>
+Complete your order
+</h2>
 
-<div class="field">
-<label>First Name</label>
-<input class="input" id="firstName" required>
-</div>
+<p class="muted">
+Yuseinov Marketing Agency Checkout
+</p>
 
-<div class="field">
-<label>Last Name</label>
-<input class="input" id="lastName" required>
-</div>
-
-</div>
 
 <div class="field">
+
 <label>Email</label>
-<input class="input" id="email" type="email" required>
+
+<input
+id="payEmail"
+class="input"
+type="email"
+placeholder="you@example.com">
+
+</div>
+
+
+<div class="row">
+
+<div class="field">
+
+<label>First Name</label>
+
+<input
+id="payFirst"
+class="input">
+
 </div>
 
 <div class="field">
-<label>Phone</label>
-<input class="input" id="phone">
+
+<label>Last Name</label>
+
+<input
+id="payLast"
+class="input">
+
 </div>
+
+</div>
+
 
 <div class="field">
-<label>Company</label>
-<input class="input" id="company">
-</div>
 
-<div class="field">
-<label>Project Notes</label>
-<textarea class="input" id="notes" rows="5"></textarea>
-</div>
+<label>Payment Method</label>
 
-<button class="btn primary"
-style="width:100%">
+<div class="methods">
 
-Place Order
+<button
+id="cardMethod"
+class="method active"
+onclick="selectPayment('card')">
+
+💳 <b>Card</b>
+
+<br>
+
+<span class="muted">
+Visa / Mastercard
+</span>
 
 </button>
 
-</form>
+
+<button
+id="bankMethod"
+class="method"
+onclick="selectPayment('bank')">
+
+🏦 <b>Bank Transfer</b>
+
+<br>
+
+<span class="muted">
+Manual payment
+</span>
+
+</button>
+
+</div>
+
+</div>
+
+
+<div id="cardFields">
+
+<div class="field">
+
+<label>Card Number</label>
+
+<input
+id="cardNumber"
+class="input"
+placeholder="1234 5678 9012 3456"
+maxlength="19">
+
+</div>
+
+
+<div class="row">
+
+<div class="field">
+
+<label>Expiry</label>
+
+<input
+id="expiry"
+class="input"
+placeholder="MM/YY"
+maxlength="5">
+
+</div>
+
+<div class="field">
+
+<label>CVC</label>
+
+<input
+id="cvc"
+class="input"
+type="password"
+maxlength="4">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="bankFields"
+class="hidden">
+
+<div style="
+margin-top:15px;
+padding:15px;
+border-radius:12px;
+background:#ffffff04;
+border:1px solid #ffffff0d;
+color:#888;
+font-size:12px;
+line-height:1.6">
+
+After creating the order,
+you can provide your bank
+transfer instructions to the customer.
+
+</div>
+
+</div>
+
+
+<button
+class="pay-btn"
+onclick="createOrder()">
+
+Create Order · ${money(total)}
+
+</button>
+
+<p class="muted"
+style="text-align:center;margin-top:10px">
+
+🔒 Secure checkout interface
+
+</p>
+
+</div>
+
+
+<div class="panel">
+
+<div class="muted">
+ORDER SUMMARY
+</div>
+
+${itemsHTML}
+
+<div class="total">
+
+<span>Total</span>
+
+<strong>
+${money(total)}
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
 `;
+
+openModal();
 
 }
 
 
-function createOrder(event){
+function selectPayment(method){
 
-event.preventDefault();
+paymentMethod=method;
 
-if(!cart.length)return;
-
-const total=
-cart.reduce(
-(sum,x)=>sum+x.price*x.quantity,0
+document.getElementById("cardMethod")
+.classList.toggle(
+"active",
+method==="card"
 );
 
-const order={
+document.getElementById("bankMethod")
+.classList.toggle(
+"active",
+method==="bank"
+);
 
-id:
-"YMA-"+Math.random()
+document.getElementById("cardFields")
+.classList.toggle(
+"hidden",
+method!=="card"
+);
+
+document.getElementById("bankFields")
+.classList.toggle(
+"hidden",
+method!=="bank"
+);
+
+}
+
+
+/* =====================================================
+   CREATE ORDER
+===================================================== */
+
+function createOrder(){
+
+const email =
+document.getElementById("payEmail")
+.value.trim();
+
+const first =
+document.getElementById("payFirst")
+.value.trim();
+
+const last =
+document.getElementById("payLast")
+.value.trim();
+
+
+if(!email || !first || !last){
+
+alert("Please complete your information.");
+return;
+
+}
+
+
+const total =
+cart.reduce(
+(sum,item)=>
+sum+(item.price*item.quantity),
+0
+);
+
+
+const orderId =
+"YMA-"+
+Math.random()
 .toString(36)
 .substring(2,8)
-.toUpperCase(),
+.toUpperCase();
+
+
+const newOrder={
+
+id:orderId,
 
 date:new Date().toISOString(),
 
 customer:{
-firstName:firstName.value,
-lastName:lastName.value,
-email:email.value,
-phone:phone.value,
-company:company.value
+
+name:first+" "+last,
+
+email:email
+
 },
 
 items:JSON.parse(
@@ -1645,38 +2078,90 @@ JSON.stringify(cart)
 total:total,
 
 payment:{
-method:"Pending",
+
+method:
+paymentMethod==="card"
+?"Card"
+:"Bank Transfer",
+
 status:"Pending"
+
 },
 
-status:"Pending",
-
-notes:notes.value
+status:"Pending"
 
 };
 
-orders.unshift(order);
+
+orders.unshift(newOrder);
 
 cart=[];
 
-saveDB();
+save();
 
 updateCart();
 
-closeModal();
 
-toast(
-"Order "+order.id+" created successfully"
-);
+document.getElementById("modalTitle")
+.textContent="Order Created";
 
-refreshAdmin();
+
+document.getElementById("modalContent")
+.innerHTML=`
+
+<div class="success">
+
+<div class="success-icon">
+✓
+</div>
+
+<h2>
+Order created successfully
+</h2>
+
+<p class="muted">
+Your order has been received.
+</p>
+
+<div style="
+margin:20px auto;
+max-width:280px;
+padding:15px;
+border:1px solid #ffffff0d;
+border-radius:12px">
+
+<span class="muted">
+ORDER ID
+</span>
+
+<br>
+
+<b style="font-size:20px">
+${orderId}
+</b>
+
+</div>
+
+<button
+class="btn primary"
+onclick="closeModal()">
+
+Done
+
+</button>
+
+</div>
+
+`;
+
+renderAdmin();
 
 }
 
 
-/* =========================================================
+/* =====================================================
    CONTACT
-========================================================= */
+===================================================== */
 
 function sendMessage(event){
 
@@ -1686,51 +2171,47 @@ messages.unshift({
 
 id:Date.now(),
 
-name:contactName.value,
+name:
+document.getElementById("contactName").value,
 
-email:contactEmail.value,
+email:
+document.getElementById("contactEmail").value,
 
-message:contactMessage.value,
+message:
+document.getElementById("contactMessage").value,
 
-date:new Date().toISOString(),
-
-status:"Unread"
+date:new Date().toISOString()
 
 });
 
-saveDB();
+save();
 
 event.target.reset();
 
-toast("Message sent");
-
-refreshAdmin();
+alert("Message sent successfully.");
 
 }
 
 
-/* =========================================================
-   SECRET ADMIN
-========================================================= */
+/* =====================================================
+   ADMIN LOGIN
+===================================================== */
 
 document.addEventListener(
 "keydown",
-function(e){
+function(event){
 
 if(
-e.ctrlKey &&
-e.shiftKey &&
-e.key.toLowerCase()==="a"
+event.ctrlKey &&
+event.shiftKey &&
+event.key.toLowerCase()==="a"
 ){
 
-e.preventDefault();
+event.preventDefault();
 
 adminLogin();
 
 }
-
-if(e.key==="Escape")
-closeModal();
 
 });
 
@@ -1740,34 +2221,53 @@ function adminLogin(){
 document.getElementById("modalTitle")
 .textContent="Admin Login";
 
+
 document.getElementById("modalContent")
 .innerHTML=`
 
-<div class="notice">
-Authorized personnel only.
+<div class="field">
+
+<label>
+Username
+</label>
+
+<input
+id="adminUser"
+class="input"
+autocomplete="off">
+
 </div>
 
-<form onsubmit="login(event)">
 
 <div class="field">
-<label>Username</label>
-<input class="input" id="adminUsername" required>
+
+<label>
+Password
+</label>
+
+<input
+id="adminPass"
+class="input"
+type="password">
+
 </div>
 
-<div class="field">
-<label>Password</label>
-<input class="input" id="adminPassword"
-type="password" required>
-</div>
 
-<button class="btn primary"
-style="width:100%">
+<button
+class="pay-btn"
+onclick="loginAdmin()">
 
-Sign In
+Login
 
 </button>
 
-</form>
+<p class="muted"
+style="text-align:center;margin-top:12px">
+
+Use an administrator account.
+
+</p>
+
 `;
 
 openModal();
@@ -1775,14 +2275,29 @@ openModal();
 }
 
 
-function login(event){
+/* =====================================================
+   LOGIN ADMIN
+===================================================== */
 
-event.preventDefault();
+function loginAdmin(){
 
-if(
-adminUsername.value==="admin" &&
-adminPassword.value==="yuseinov2026"
-){
+const user =
+document.getElementById("adminUser")
+.value.trim();
+
+const pass =
+document.getElementById("adminPass")
+.value;
+
+
+const foundAdmin =
+admins.find(admin=>
+admin.username===user &&
+admin.password===pass
+);
+
+
+if(foundAdmin){
 
 closeModal();
 
@@ -1790,15 +2305,16 @@ document.getElementById("site")
 .classList.add("hidden");
 
 document.getElementById("admin")
-.classList.add("active");
+.style.display="block";
 
-refreshAdmin();
+renderAdmin();
 
-}else{
-
-toast("Invalid login");
+return;
 
 }
+
+
+alert("Wrong username or password.");
 
 }
 
@@ -1806,7 +2322,7 @@ toast("Invalid login");
 function logout(){
 
 document.getElementById("admin")
-.classList.remove("active");
+.style.display="none";
 
 document.getElementById("site")
 .classList.remove("hidden");
@@ -1814,413 +2330,103 @@ document.getElementById("site")
 }
 
 
-/* =========================================================
-   ADMIN NAVIGATION
-========================================================= */
+/* =====================================================
+   ADMIN PAGES
+===================================================== */
 
 function showAdminPage(page,button){
 
 [
 "dashboard",
 "orders",
-"customers",
 "products",
-"messages"
-].forEach(x=>{
+"messages",
+"admins"
+].forEach(name=>{
 
-document.getElementById(
-"page-"+x
-).style.display=
-x===page?"block":"none";
+document
+.getElementById("page-"+name)
+.classList.add("hidden");
 
 });
 
-document.querySelectorAll(".side-btn")
-.forEach(x=>x.classList.remove("active"));
+
+document
+.getElementById("page-"+page)
+.classList.remove("hidden");
+
+
+document
+.querySelectorAll(".side-btn")
+.forEach(btn=>
+btn.classList.remove("active")
+);
+
 
 if(button)
 button.classList.add("active");
 
-refreshAdmin();
+
+renderAdmin();
 
 }
 
 
-/* =========================================================
+/* =====================================================
    ADMIN DASHBOARD
-========================================================= */
+===================================================== */
 
-function refreshAdmin(){
+function renderAdmin(){
 
-const revenue=
+const revenue =
 orders.reduce(
-(sum,o)=>sum+Number(o.total),0
+(sum,o)=>sum+Number(o.total),
+0
 );
 
-const customers=
-getCustomers();
+const customers =
+new Set(
+orders.map(
+o=>o.customer.email
+)
+).size;
 
-const avg=
-orders.length?
-revenue/orders.length:
-0;
 
-document.getElementById("totalRevenue")
+document.getElementById("adminRevenue")
 .textContent=money(revenue);
 
-document.getElementById("totalOrders")
+document.getElementById("adminOrders")
 .textContent=orders.length;
 
-document.getElementById("totalCustomers")
-.textContent=customers.length;
+document.getElementById("adminCustomers")
+.textContent=customers;
 
-document.getElementById("averageOrder")
-.textContent=money(avg);
+document.getElementById("adminProducts")
+.textContent=products.length;
 
-renderChart();
-renderTopServices();
 renderRecentOrders();
 renderOrders();
-renderCustomers();
-renderAdminServices();
+renderProductsAdmin();
 renderMessages();
+renderTopProducts();
+renderAdmins();
 
 }
 
 
-/* =========================================================
-   CUSTOMERS
-========================================================= */
-
-function getCustomers(){
-
-const map={};
-
-orders.forEach(order=>{
-
-const email=
-order.customer.email.toLowerCase();
-
-if(!map[email]){
-
-map[email]={
-
-name:
-order.customer.firstName+
-" "+
-order.customer.lastName,
-
-email:email,
-
-phone:order.customer.phone,
-
-company:order.customer.company,
-
-orders:0,
-
-spent:0,
-
-lastOrder:order.date
-
-};
-
-}
-
-map[email].orders++;
-map[email].spent+=Number(order.total);
-
-if(
-new Date(order.date)>
-new Date(map[email].lastOrder)
-){
-
-map[email].lastOrder=order.date;
-
-}
-
-});
-
-return Object.values(map);
-
-}
-
-
-function renderCustomers(){
-
-const container=
-document.getElementById("customersTable");
-
-if(!container)return;
-
-const search=
-(document.getElementById("customerSearch")
-?.value||"").toLowerCase();
-
-const customers=
-getCustomers()
-.filter(c=>
-(c.name+c.email+c.company)
-.toLowerCase()
-.includes(search)
-);
-
-if(!customers.length){
-
-container.innerHTML=
-`<div style="padding:35px;color:#777">
-No customers found.
-</div>`;
-
-return;
-
-}
-
-container.innerHTML=`
-
-<table>
-
-<thead>
-
-<tr>
-<th>Customer</th>
-<th>Company</th>
-<th>Orders</th>
-<th>Total Spent</th>
-<th>Last Order</th>
-</tr>
-
-</thead>
-
-<tbody>
-
-${customers.map(c=>`
-
-<tr>
-
-<td>
-
-<div class="customer">
-
-<div class="avatar">
-${escapeHTML(c.name.charAt(0).toUpperCase())}
-</div>
-
-<div>
-<b>${escapeHTML(c.name)}</b>
-<br>
-<span class="muted">
-${escapeHTML(c.email)}
-</span>
-</div>
-
-</div>
-
-</td>
-
-<td>${escapeHTML(c.company||"—")}</td>
-
-<td>${c.orders}</td>
-
-<td>${money(c.spent)}</td>
-
-<td>
-${new Date(c.lastOrder)
-.toLocaleDateString("bg-BG")}
-</td>
-
-</tr>
-
-`).join("")}
-
-</tbody>
-
-</table>
-`;
-
-}
-
-
-/* =========================================================
-   ORDERS
-========================================================= */
-
-function renderOrders(){
-
-const container=
-document.getElementById("ordersTable");
-
-if(!container)return;
-
-const search=
-(document.getElementById("orderSearch")
-?.value||"").toLowerCase();
-
-const status=
-document.getElementById("orderStatus")
-?.value||"";
-
-const filtered=
-orders.filter(o=>{
-
-const text=
-(
-o.id+
-o.customer.firstName+
-o.customer.lastName+
-o.customer.email
-).toLowerCase();
-
-return text.includes(search)
-&&
-(!status||o.status===status);
-
-});
-
-if(!filtered.length){
-
-container.innerHTML=
-`<div style="padding:35px;color:#777">
-No orders found.
-</div>`;
-
-return;
-
-}
-
-container.innerHTML=`
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>Order</th>
-<th>Customer</th>
-<th>Items</th>
-<th>Total</th>
-<th>Payment</th>
-<th>Status</th>
-<th></th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-${filtered.map(o=>`
-
-<tr>
-
-<td>
-<b>${o.id}</b>
-<br>
-<span class="muted">
-${new Date(o.date)
-.toLocaleDateString("bg-BG")}
-</span>
-</td>
-
-<td>
-
-<b>
-${escapeHTML(
-o.customer.firstName+
-" "+
-o.customer.lastName
-)}
-</b>
-
-<br>
-
-<span class="muted">
-${escapeHTML(o.customer.email)}
-</span>
-
-</td>
-
-<td>
-
-${o.items.reduce(
-(sum,x)=>sum+x.quantity,0
-)}
-
-items
-
-</td>
-
-<td>
-<b>${money(o.total)}</b>
-</td>
-
-<td>
-
-<span class="status ${
-o.payment.status==="Paid"
-?"completed":"pending"
-}">
-
-${o.payment.status}
-
-</span>
-
-</td>
-
-<td>
-
-<span class="status ${
-o.status==="Completed"
-?"completed":
-o.status==="Cancelled"
-?"cancelled":
-"pending"
-}">
-
-${o.status}
-
-</span>
-
-</td>
-
-<td>
-
-<button
-class="btn"
-onclick="viewOrder('${o.id}')">
-
-View
-
-</button>
-
-</td>
-
-</tr>
-
-`).join("")}
-
-</tbody>
-
-</table>
-
-`;
-
-}
-
+/* =====================================================
+   RECENT ORDERS
+===================================================== */
 
 function renderRecentOrders(){
 
-const container=
+const box =
 document.getElementById("recentOrders");
 
-if(!container)return;
+if(!orders.length){
 
-const recent=orders.slice(0,5);
-
-if(!recent.length){
-
-container.innerHTML=
-`<div style="padding:30px;color:#777">
+box.innerHTML=
+`<div class="empty">
 No orders yet.
 </div>`;
 
@@ -2228,52 +2434,233 @@ return;
 
 }
 
-container.innerHTML=`
+
+box.innerHTML=`
 
 <table>
 
 <thead>
 
 <tr>
+
 <th>Order</th>
 <th>Customer</th>
 <th>Total</th>
 <th>Status</th>
+
 </tr>
 
 </thead>
 
 <tbody>
 
-${recent.map(o=>`
+${orders.slice(0,7).map(order=>`
 
 <tr>
 
-<td><b>${o.id}</b></td>
-
 <td>
-${escapeHTML(
-o.customer.firstName+
-" "+
-o.customer.lastName
-)}
+<b>${esc(order.id)}</b>
 </td>
 
-<td>${money(o.total)}</td>
+<td>
+${esc(order.customer.name)}
+<br>
+<span class="muted">
+${esc(order.customer.email)}
+</span>
+</td>
+
+<td>
+${money(order.total)}
+</td>
+
+<td>
+<span class="status ${order.status.toLowerCase()}">
+${esc(order.status)}
+</span>
+</td>
+
+</tr>
+
+`).join("")}
+
+</tbody>
+
+</table>
+
+`;
+
+}
+
+
+/* =====================================================
+   ORDERS TABLE
+===================================================== */
+
+function renderOrders(){
+
+const box =
+document.getElementById("ordersTable");
+
+if(!box)return;
+
+const search =
+(
+document.getElementById("orderSearch")
+?.value || ""
+).toLowerCase();
+
+
+const filtered =
+orders.filter(order=>
+
+(
+order.id+
+order.customer.name+
+order.customer.email
+)
+.toLowerCase()
+.includes(search)
+
+);
+
+
+if(!filtered.length){
+
+box.innerHTML=
+`<div class="empty">
+No orders found.
+</div>`;
+
+return;
+
+}
+
+
+box.innerHTML=`
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Order</th>
+<th>Customer</th>
+<th>Products</th>
+<th>Total</th>
+<th>Payment</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+${filtered.map(order=>`
+
+<tr>
 
 <td>
 
-<span class="status ${
-o.status==="Completed"
-?"completed":
-o.status==="Cancelled"
-?"cancelled":
-"pending"
-}">
+<b>
+${esc(order.id)}
+</b>
 
-${o.status}
+<br>
 
+<span class="muted">
+${new Date(order.date)
+.toLocaleString("bg-BG")}
 </span>
+
+</td>
+
+
+<td>
+
+${esc(order.customer.name)}
+
+<br>
+
+<span class="muted">
+${esc(order.customer.email)}
+</span>
+
+</td>
+
+
+<td>
+
+${order.items.reduce(
+(sum,item)=>sum+item.quantity,
+0
+)}
+
+</td>
+
+
+<td>
+
+<b>
+${money(order.total)}
+</b>
+
+</td>
+
+
+<td>
+
+<span class="status pending">
+${esc(order.payment.status)}
+</span>
+
+</td>
+
+
+<td>
+
+<select
+class="input"
+style="padding:7px;width:auto"
+onchange="changeOrderStatus('${order.id}',this.value)">
+
+<option value="Pending"
+${order.status==="Pending"?"selected":""}>
+Pending
+</option>
+
+<option value="Paid"
+${order.status==="Paid"?"selected":""}>
+Paid
+</option>
+
+<option value="Completed"
+${order.status==="Completed"?"selected":""}>
+Completed
+</option>
+
+<option value="Cancelled"
+${order.status==="Cancelled"?"selected":""}>
+Cancelled
+</option>
+
+</select>
+
+</td>
+
+
+<td>
+
+<button
+class="btn danger small"
+onclick="deleteOrder('${order.id}')">
+
+Delete
+
+</button>
 
 </td>
 
@@ -2290,587 +2677,100 @@ ${o.status}
 }
 
 
-/* =========================================================
-   ORDER DETAILS
-========================================================= */
+/* =====================================================
+   DELETE ORDER
+===================================================== */
 
-function viewOrder(id){
+function deleteOrder(id){
 
-const order=
-orders.find(o=>o.id===id);
+const order =
+orders.find(x=>x.id===id);
 
 if(!order)return;
 
-document.getElementById("modalTitle")
-.textContent=order.id;
+if(!confirm(
+"Delete order "+id+"?"
+))return;
 
-document.getElementById("modalContent")
-.innerHTML=`
+orders =
+orders.filter(
+x=>x.id!==id
+);
 
-<div class="order-info">
+save();
 
-<div class="info-box">
-<span>Customer</span>
-<b>
-${escapeHTML(
-order.customer.firstName+
-" "+
-order.customer.lastName
-)}
-</b>
-</div>
-
-<div class="info-box">
-<span>Email</span>
-<b>${escapeHTML(order.customer.email)}</b>
-</div>
-
-<div class="info-box">
-<span>Phone</span>
-<b>${escapeHTML(order.customer.phone||"—")}</b>
-</div>
-
-<div class="info-box">
-<span>Company</span>
-<b>${escapeHTML(order.customer.company||"—")}</b>
-</div>
-
-<div class="info-box">
-<span>Payment</span>
-<b>${order.payment.status}</b>
-</div>
-
-<div class="info-box">
-<span>Order Status</span>
-<b>${order.status}</b>
-</div>
-
-</div>
-
-<h3 style="margin-bottom:10px">
-Products
-</h3>
-
-${order.items.map(item=>`
-
-<div class="order-product">
-
-<div>
-<b>${escapeHTML(item.name)}</b>
-<br>
-<span class="muted">
-${money(item.price)} × ${item.quantity}
-</span>
-</div>
-
-<b>
-${money(item.price*item.quantity)}
-</b>
-
-</div>
-
-`).join("")}
-
-<div style="
-display:flex;
-justify-content:space-between;
-font-size:20px;
-font-weight:900;
-margin:20px 0">
-
-<span>Total</span>
-
-<span>${money(order.total)}</span>
-
-</div>
-
-${order.notes?`
-
-<div class="notice">
-<b>Project Notes</b>
-<br><br>
-${escapeHTML(order.notes)}
-</div>
-
-`:""}
-
-<div style="
-display:flex;
-gap:8px;
-flex-wrap:wrap">
-
-<button class="btn"
-onclick="changeOrderStatus('${order.id}','Pending')">
-
-Pending
-
-</button>
-
-<button class="btn"
-onclick="changeOrderStatus('${order.id}','Completed')">
-
-Completed
-
-</button>
-
-<button class="btn"
-onclick="changeOrderStatus('${order.id}','Cancelled')">
-
-Cancelled
-
-</button>
-
-</div>
-`;
-
-openModal();
+renderAdmin();
 
 }
 
 
+/* =====================================================
+   ORDER STATUS
+===================================================== */
+
 function changeOrderStatus(id,status){
 
-const order=
-orders.find(o=>o.id===id);
+const order =
+orders.find(x=>x.id===id);
 
 if(!order)return;
 
 order.status=status;
 
-saveDB();
+if(
+status==="Paid" ||
+status==="Completed"
+){
 
-closeModal();
+order.payment.status="Paid";
 
-refreshAdmin();
+}else{
 
-toast("Order status updated");
+order.payment.status="Pending";
+
+}
+
+save();
+
+renderAdmin();
 
 }
 
 
-/* =========================================================
-   SERVICES ADMIN
-========================================================= */
+/* =====================================================
+   TOP PRODUCTS
+===================================================== */
 
-function renderAdminServices(){
+function renderTopProducts(){
 
-const container=
-document.getElementById("servicesAdmin");
+const box =
+document.getElementById("topProducts");
 
-if(!container)return;
-
-container.innerHTML=
-services.map((s,index)=>`
-
-<div style="
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:18px 0;
-border-bottom:1px solid var(--border)">
-
-<div>
-
-<div style="font-size:17px;font-weight:800">
-
-${s.icon}
-${escapeHTML(s.name)}
-
-</div>
-
-<div class="muted" style="margin-top:5px">
-
-${escapeHTML(s.description)}
-
-</div>
-
-</div>
-
-<div style="
-display:flex;
-align-items:center;
-gap:10px">
-
-<b>${money(s.price)}</b>
-
-<button class="btn"
-onclick="editService(${index})">
-
-Edit
-
-</button>
-
-<button class="btn"
-onclick="deleteService(${index})">
-
-Delete
-
-</button>
-
-</div>
-
-</div>
-
-`).join("");
-
-}
-
-
-function newService(){
-
-document.getElementById("modalTitle")
-.textContent="New Service";
-
-document.getElementById("modalContent")
-.innerHTML=`
-
-<form onsubmit="createService(event)">
-
-<div class="field">
-<label>Name</label>
-<input class="input" id="newName" required>
-</div>
-
-<div class="field">
-<label>Icon</label>
-<input class="input" id="newIcon" value="⭐">
-</div>
-
-<div class="field">
-<label>Description</label>
-<input class="input" id="newDescription" required>
-</div>
-
-<div class="field">
-<label>Price (€)</label>
-<input class="input" id="newPrice" type="number" step=".01" required>
-</div>
-
-<button class="btn primary"
-style="width:100%">
-
-Create Service
-
-</button>
-
-</form>
-`;
-
-openModal();
-
-}
-
-
-function createService(event){
-
-event.preventDefault();
-
-services.push({
-
-id:Date.now(),
-
-name:newName.value,
-
-icon:newIcon.value,
-
-description:newDescription.value,
-
-price:Number(newPrice.value),
-
-features:[
-"Professional service",
-"Custom strategy",
-"Client support"
-]
-
-});
-
-saveDB();
-
-closeModal();
-
-renderServices();
-
-refreshAdmin();
-
-toast("Service created");
-
-}
-
-
-function editService(index){
-
-const s=services[index];
-
-document.getElementById("modalTitle")
-.textContent="Edit Service";
-
-document.getElementById("modalContent")
-.innerHTML=`
-
-<form onsubmit="updateService(event,${index})">
-
-<div class="field">
-<label>Name</label>
-<input class="input" id="editName"
-value="${escapeHTML(s.name)}" required>
-</div>
-
-<div class="field">
-<label>Icon</label>
-<input class="input" id="editIcon"
-value="${escapeHTML(s.icon)}">
-</div>
-
-<div class="field">
-<label>Description</label>
-<input class="input" id="editDescription"
-value="${escapeHTML(s.description)}" required>
-</div>
-
-<div class="field">
-<label>Price (€)</label>
-<input class="input" id="editPrice"
-type="number"
-step=".01"
-value="${s.price}"
-required>
-</div>
-
-<button class="btn primary"
-style="width:100%">
-
-Save Changes
-
-</button>
-
-</form>
-`;
-
-openModal();
-
-}
-
-
-function updateService(event,index){
-
-event.preventDefault();
-
-services[index].name=editName.value;
-services[index].icon=editIcon.value;
-services[index].description=editDescription.value;
-services[index].price=Number(editPrice.value);
-
-saveDB();
-
-closeModal();
-
-renderServices();
-refreshAdmin();
-
-toast("Service updated");
-
-}
-
-
-function deleteService(index){
-
-if(!confirm(
-"Are you sure you want to delete this service?"
-))return;
-
-services.splice(index,1);
-
-saveDB();
-
-renderServices();
-refreshAdmin();
-
-toast("Service deleted");
-
-}
-
-
-/* =========================================================
-   MESSAGES
-========================================================= */
-
-function renderMessages(){
-
-const container=
-document.getElementById("messagesAdmin");
-
-if(!container)return;
-
-if(!messages.length){
-
-container.innerHTML=
-`<div class="card panel" style="color:#777">
-No messages yet.
-</div>`;
-
-return;
-
-}
-
-container.innerHTML=
-messages.map((m,index)=>`
-
-<div class="card panel"
-style="margin-bottom:10px">
-
-<div style="
-display:flex;
-justify-content:space-between;
-gap:10px">
-
-<div>
-
-<b>${escapeHTML(m.name)}</b>
-
-<br>
-
-<span class="muted">
-${escapeHTML(m.email)}
-</span>
-
-</div>
-
-<div class="muted">
-${new Date(m.date)
-.toLocaleString("bg-BG")}
-</div>
-
-</div>
-
-<p style="
-color:#aaa;
-margin-top:15px;
-line-height:1.6">
-
-${escapeHTML(m.message)}
-
-</p>
-
-<div style="
-display:flex;
-gap:7px;
-margin-top:15px">
-
-<button class="btn"
-onclick="deleteMessage(${index})">
-
-Delete
-
-</button>
-
-</div>
-
-</div>
-
-`).join("");
-
-}
-
-
-function deleteMessage(index){
-
-messages.splice(index,1);
-
-saveDB();
-
-refreshAdmin();
-
-toast("Message deleted");
-
-}
-
-
-/* =========================================================
-   ANALYTICS
-========================================================= */
-
-function renderChart(){
-
-const chart=
-document.getElementById("revenueChart");
-
-if(!chart)return;
-
-const recent=
-orders.slice(0,7).reverse();
-
-if(!recent.length){
-
-chart.innerHTML=
-`<div style="color:#666">
-No revenue data yet.
-</div>`;
-
-return;
-
-}
-
-const max=Math.max(
-...recent.map(x=>x.total),
-1
-);
-
-chart.innerHTML=
-recent.map(o=>`
-
-<div class="bar"
-style="height:${Math.max(
-10,
-(o.total/max)*90
-)}%">
-
-<span>
-${new Date(o.date)
-.toLocaleDateString("bg-BG",{
-day:"2-digit",
-month:"2-digit"
-})}
-</span>
-
-</div>
-
-`).join("");
-
-}
-
-
-function renderTopServices(){
-
-const container=
-document.getElementById("topServices");
-
-if(!container)return;
-
-const counts={};
+const count={};
 
 orders.forEach(order=>{
 
 order.items.forEach(item=>{
 
-if(!counts[item.name])
-counts[item.name]=0;
+count[item.name]=
+(count[item.name]||0)+
+item.quantity;
 
-counts[item.name]+=item.quantity;
+});
 
 });
 
-});
 
 const sorted=
-Object.entries(counts)
+Object.entries(count)
 .sort((a,b)=>b[1]-a[1])
-.slice(0,5);
+.slice(0,6);
+
 
 if(!sorted.length){
 
-container.innerHTML=
-`<div style="color:#666">
+box.innerHTML=
+`<div class="empty">
 No sales yet.
 </div>`;
 
@@ -2878,22 +2778,23 @@ return;
 
 }
 
-container.innerHTML=
-sorted.map((x,i)=>`
+
+box.innerHTML=
+sorted.map(item=>`
 
 <div style="
 display:flex;
 justify-content:space-between;
 padding:13px 0;
-border-bottom:1px solid var(--border)">
+border-bottom:1px solid #ffffff0b">
 
-<div>
-<b>${escapeHTML(x[0])}</b>
-</div>
-
-<span class="muted">
-${x[1]} sold
+<span>
+${esc(item[0])}
 </span>
+
+<b>
+${item[1]}
+</b>
 
 </div>
 
@@ -2902,9 +2803,830 @@ ${x[1]} sold
 }
 
 
-/* =========================================================
+/* =====================================================
+   PRODUCT ADMIN
+===================================================== */
+
+function renderProductsAdmin(){
+
+const box =
+document.getElementById("productsAdmin");
+
+box.innerHTML =
+products.map(product=>`
+
+<div class="product-admin">
+
+<div class="product-admin-icon">
+${product.icon}
+</div>
+
+<div>
+
+<b>
+${esc(product.name)}
+</b>
+
+<br>
+
+<span class="muted">
+${esc(product.description)}
+</span>
+
+<br>
+
+<strong>
+${money(product.price)}
+</strong>
+
+</div>
+
+<div class="product-admin-actions">
+
+<button
+class="btn small"
+onclick="editProduct(${product.id})">
+
+Edit
+
+</button>
+
+<button
+class="btn danger small"
+onclick="deleteProduct(${product.id})">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+/* =====================================================
+   ADD PRODUCT
+===================================================== */
+
+function openProductEditor(){
+
+openProductForm();
+
+}
+
+
+/* =====================================================
+   EDIT PRODUCT
+===================================================== */
+
+function editProduct(id){
+
+const product =
+products.find(x=>x.id===id);
+
+if(!product)return;
+
+openProductForm(product);
+
+}
+
+
+/* =====================================================
+   PRODUCT FORM
+===================================================== */
+
+function openProductForm(product=null){
+
+const editing=!!product;
+
+document.getElementById("modalTitle")
+.textContent=
+editing
+?"Edit Product"
+:"Add Product";
+
+
+document.getElementById("modalContent")
+.innerHTML=`
+
+<div class="form-grid">
+
+<div class="field">
+
+<label>
+Product Name
+</label>
+
+<input
+id="productName"
+class="input"
+value="${editing?esc(product.name):""}"
+placeholder="Instagram Management">
+
+</div>
+
+
+<div class="field">
+
+<label>
+Price (€)
+</label>
+
+<input
+id="productPrice"
+class="input"
+type="number"
+step="0.01"
+value="${editing?product.price:""}"
+placeholder="99">
+
+</div>
+
+
+<div class="field">
+
+<label>
+Icon
+</label>
+
+<input
+id="productIcon"
+class="input"
+value="${editing?esc(product.icon):"🚀"}"
+placeholder="🚀">
+
+</div>
+
+
+<div class="field">
+
+<label>
+Features
+</label>
+
+<input
+id="productFeatures"
+class="input"
+value="${editing?esc(product.features.join(", ")):"Content, Strategy, Support"}">
+
+</div>
+
+
+<div class="field full">
+
+<label>
+Description
+</label>
+
+<textarea
+id="productDescription"
+class="input"
+rows="5"
+placeholder="Describe your service...">${editing?esc(product.description):""}</textarea>
+
+</div>
+
+</div>
+
+
+<button
+class="pay-btn"
+onclick="${editing
+?`saveProduct(${product.id})`
+:`createProduct()`}">
+
+${editing
+?"Save Changes"
+:"Create Product"}
+
+</button>
+
+`;
+
+openModal();
+
+}
+
+
+/* =====================================================
+   CREATE PRODUCT
+===================================================== */
+
+function createProduct(){
+
+const name =
+document.getElementById("productName")
+.value.trim();
+
+const price =
+Number(
+document.getElementById("productPrice")
+.value
+);
+
+const icon =
+document.getElementById("productIcon")
+.value.trim() || "🚀";
+
+const description =
+document.getElementById("productDescription")
+.value.trim();
+
+const features =
+document.getElementById("productFeatures")
+.value
+.split(",")
+.map(x=>x.trim())
+.filter(Boolean);
+
+
+if(!name || !price){
+
+alert("Enter product name and price.");
+return;
+
+}
+
+
+products.push({
+
+id:Date.now(),
+
+name:name,
+
+icon:icon,
+
+description:
+description || "Yuseinov Marketing service.",
+
+price:price,
+
+features:
+features.length
+?features
+:["Professional service"]
+
+});
+
+
+save();
+
+renderProducts();
+
+renderAdmin();
+
+closeModal();
+
+}
+
+
+/* =====================================================
+   SAVE PRODUCT EDIT
+===================================================== */
+
+function saveProduct(id){
+
+const product =
+products.find(x=>x.id===id);
+
+if(!product)return;
+
+
+const name =
+document.getElementById("productName")
+.value.trim();
+
+const price =
+Number(
+document.getElementById("productPrice")
+.value
+);
+
+const icon =
+document.getElementById("productIcon")
+.value.trim() || "🚀";
+
+const description =
+document.getElementById("productDescription")
+.value.trim();
+
+const features =
+document.getElementById("productFeatures")
+.value
+.split(",")
+.map(x=>x.trim())
+.filter(Boolean);
+
+
+if(!name || !price){
+
+alert("Enter product name and price.");
+return;
+
+}
+
+
+product.name=name;
+product.price=price;
+product.icon=icon;
+product.description=description;
+product.features=
+features.length
+?features
+:["Professional service"];
+
+
+save();
+
+renderProducts();
+
+renderAdmin();
+
+closeModal();
+
+}
+
+
+/* =====================================================
+   DELETE PRODUCT
+===================================================== */
+
+function deleteProduct(id){
+
+const product =
+products.find(x=>x.id===id);
+
+if(!product)return;
+
+
+if(!confirm(
+'Delete "'+
+product.name+
+'"?'
+))return;
+
+
+products =
+products.filter(
+x=>x.id!==id
+);
+
+
+cart =
+cart.filter(
+x=>x.id!==id
+);
+
+
+save();
+
+renderProducts();
+
+renderAdmin();
+
+}
+
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
+function renderMessages(){
+
+const box =
+document.getElementById("messagesAdmin");
+
+if(!messages.length){
+
+box.innerHTML=
+`<div class="card panel empty">
+No messages yet.
+</div>`;
+
+return;
+
+}
+
+
+box.innerHTML=
+messages.map(message=>`
+
+<div class="card panel"
+style="margin-bottom:10px">
+
+<div style="
+display:flex;
+justify-content:space-between">
+
+<div>
+
+<b>
+${esc(message.name)}
+</b>
+
+<br>
+
+<span class="muted">
+${esc(message.email)}
+</span>
+
+</div>
+
+<button
+class="btn danger small"
+onclick="deleteMessage(${message.id})">
+
+Delete
+
+</button>
+
+</div>
+
+<p style="
+color:#aaa;
+line-height:1.6;
+margin-top:15px">
+
+${esc(message.message)}
+
+</p>
+
+<div class="muted"
+style="margin-top:12px">
+
+${new Date(message.date)
+.toLocaleString("bg-BG")}
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+function deleteMessage(id){
+
+messages =
+messages.filter(
+x=>x.id!==id
+);
+
+save();
+
+renderMessages();
+
+}
+
+
+/* =====================================================
+   ADMINS
+===================================================== */
+
+function renderAdmins(){
+
+const box =
+document.getElementById("adminsList");
+
+if(!box)return;
+
+
+if(!admins.length){
+
+box.innerHTML=`
+
+<div class="empty">
+No administrators found.
+</div>
+
+`;
+
+return;
+
+}
+
+
+box.innerHTML =
+admins.map(admin=>`
+
+<div class="admin-user-card">
+
+<div class="admin-user-icon">
+👑
+</div>
+
+
+<div>
+
+<div class="admin-user-name">
+
+${esc(admin.username)}
+
+<span class="admin-badge">
+${esc(admin.role || "Admin")}
+</span>
+
+</div>
+
+<div class="admin-user-meta">
+
+Added:
+${new Date(admin.createdAt)
+.toLocaleString("bg-BG")}
+
+</div>
+
+</div>
+
+
+<div class="admin-user-actions">
+
+${
+admin.protected
+
+?
+
+`<span class="muted"
+style="padding:8px">
+Owner
+</span>`
+
+:
+
+`
+
+<button
+class="btn danger small"
+onclick="deleteAdmin('${admin.id}')">
+
+Remove
+
+</button>
+
+`
+
+}
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+/* =====================================================
+   GIVE ADMIN
+===================================================== */
+
+function openAdminForm(){
+
+document.getElementById("modalTitle")
+.textContent="Give Admin";
+
+
+document.getElementById("modalContent")
+.innerHTML=`
+
+<div class="field">
+
+<label>
+Username
+</label>
+
+<input
+id="newAdminUsername"
+class="input"
+placeholder="example_admin"
+autocomplete="off">
+
+</div>
+
+
+<div class="field">
+
+<label>
+Password
+</label>
+
+<input
+id="newAdminPassword"
+class="input"
+type="password"
+placeholder="Create password"
+autocomplete="new-password">
+
+</div>
+
+
+<div class="field">
+
+<label>
+Role
+</label>
+
+<select
+id="newAdminRole"
+class="input">
+
+<option value="Admin">
+Admin
+</option>
+
+<option value="Moderator">
+Moderator
+</option>
+
+<option value="Manager">
+Manager
+</option>
+
+</select>
+
+</div>
+
+
+<div style="
+margin-top:15px;
+padding:14px;
+border-radius:12px;
+background:#8064ff08;
+border:1px solid #8064ff18;
+color:#888;
+font-size:11px;
+line-height:1.6">
+
+Този username и password ще се използват
+за вход в админ панела.
+
+</div>
+
+
+<button
+class="pay-btn"
+onclick="createAdmin()">
+
+Give Admin
+
+</button>
+
+`;
+
+openModal();
+
+}
+
+
+/* =====================================================
+   CREATE ADMIN
+===================================================== */
+
+function createAdmin(){
+
+const username =
+document.getElementById("newAdminUsername")
+.value.trim();
+
+const password =
+document.getElementById("newAdminPassword")
+.value;
+
+const role =
+document.getElementById("newAdminRole")
+.value;
+
+
+if(!username || !password){
+
+alert("Enter username and password.");
+
+return;
+
+}
+
+
+if(username.length < 3){
+
+alert("Username must contain at least 3 characters.");
+
+return;
+
+}
+
+
+if(password.length < 6){
+
+alert("Password must contain at least 6 characters.");
+
+return;
+
+}
+
+
+const exists =
+admins.some(admin=>
+admin.username.toLowerCase() ===
+username.toLowerCase()
+);
+
+
+if(exists){
+
+alert("This username already exists.");
+
+return;
+
+}
+
+
+admins.push({
+
+id:
+"admin-"+Date.now(),
+
+username:username,
+
+password:password,
+
+role:role,
+
+createdAt:
+new Date().toISOString(),
+
+protected:false
+
+});
+
+
+save();
+
+renderAdmins();
+
+closeModal();
+
+alert(
+"Admin "+username+" was added successfully."
+);
+
+}
+
+
+/* =====================================================
+   DELETE ADMIN
+===================================================== */
+
+function deleteAdmin(id){
+
+const admin =
+admins.find(x=>x.id===id);
+
+if(!admin)return;
+
+
+if(admin.protected){
+
+alert(
+"The Owner account cannot be removed."
+);
+
+return;
+
+}
+
+
+if(!confirm(
+'Remove admin "'+
+admin.username+
+'"?'
+))return;
+
+
+admins =
+admins.filter(
+x=>x.id!==id
+);
+
+
+save();
+
+renderAdmins();
+
+alert(
+"Admin removed successfully."
+);
+
+}
+
+
+/* =====================================================
    MODAL
-========================================================= */
+===================================================== */
 
 function openModal(){
 
@@ -2912,6 +3634,7 @@ document.getElementById("modal")
 .classList.add("show");
 
 }
+
 
 function closeModal(){
 
@@ -2921,15 +3644,30 @@ document.getElementById("modal")
 }
 
 
-/* =========================================================
-   START
-========================================================= */
+document
+.getElementById("modal")
+.addEventListener(
+"click",
+function(e){
 
-renderServices();
+if(e.target===this){
+closeModal();
+}
+
+});
+
+
+/* =====================================================
+   START
+===================================================== */
+
+save();
+
+renderProducts();
 
 updateCart();
 
-refreshAdmin();
+renderAdmin();
 
 </script>
 
