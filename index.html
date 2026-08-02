@@ -1129,7 +1129,6 @@ Discord
 </div>
 
 <script>
-// Ctrl + A Вход в админ
 document.addEventListener('keydown', function(event) {
     if ((event.ctrlKey || event.metaKey) && (event.key === 'a' || event.key === 'A')) {
         event.preventDefault();
@@ -1139,20 +1138,16 @@ document.addEventListener('keydown', function(event) {
 
 const discordInviteUrl = "https://discord.gg/xshsRDWrwH";
 
-/* =========================================================
-   1. ПЪРВОНАЧАЛНИ ДАННИ В САМИЯ HTML (Виждат се от абсолютно всеки посетител!)
-   Можете да добавяте вашите основни услуги директно тук!
-   ========================================================= */
 const defaultCategories = [
     { id: "digital", name: "Дигитални Услуги", icon: "⚡" },
     { id: "development", name: "Разработка & Стратегия", icon: "💻" }
 ];
 
 const defaultProducts = [
-    { id:1, categoryId:"digital", name:"Social Media Management", icon:"📱", description:"Пълно управление на Вашите социални мрежи.", price:99, features:["Планиране на съдържание", "Постване", "Аналитика"] },
-    { id:2, categoryId:"digital", name:"Content Creation (Видеа)", icon:"🎬", description:"Професионално заснемане и монтаж на видеа.", price:79, features:["Креативни концепции", "Обработка", "Short-form видео"] },
-    { id:3, categoryId:"digital", name:"Брандинг & Лого Дизайн", icon:"🎨", description:"Изграждане на разпознаваема визуална идентичност.", price:149, features:["Лого", "Brand identity", "Графични елементи"] },
-    { id:4, categoryId:"development", name:"Изработка на Уебсайт", icon:"💻", description:"Модерни и бързи сайтове за Вашия бизнес.", price:249, features:["Модерен дизайн", "Мобилна версия", "SEO Оптимизация"] }
+    { id: 1, categoryId: "digital", name: "Social Media Management", icon: "📱", description: "Пълно управление на Вашите социални мрежи.", price: 99, features: ["Планиране на съдържание", "Постване", "Аналитика"] },
+    { id: 2, categoryId: "digital", name: "Content Creation (Видеа)", icon: "🎬", description: "Професионално заснемане и монтаж на видеа.", price: 79, features: ["Креативни концепции", "Обработка", "Short-form видео"] },
+    { id: 3, categoryId: "digital", name: "Брандинг & Лого Дизайн", icon: "🎨", description: "Изграждане на разпознаваема визуална идентичност.", price: 149, features: ["Лого", "Brand identity", "Графични елементи"] },
+    { id: 4, categoryId: "development", name: "Изработка на Уебсайт", icon: "💻", description: "Модерни и бързи сайтове за Вашия бизнес.", price: 249, features: ["Модерен дизайн", "Мобилна версия", "SEO Оптимизация"] }
 ];
 
 const defaultPromos = [
@@ -1165,37 +1160,33 @@ const defaultCreators = [
 ];
 
 const defaultAdmins = [
-    { id:"main-admin", username:"admin", password:"yuseinov2026", role:"Собственик", createdAt:new Date().toISOString(), protected:true }
+    { id: "main-admin", username: "admin", password: "yuseinov2026", role: "Собственик", createdAt: new Date().toISOString(), protected: true }
 ];
 
-/* =========================================================
-   2. ОБЕДИНЯВАНЕ НА HTML ДАННИТЕ С ТЕЗИ ОТ АДМИН ПАНЕЛА
-   ========================================================= */
-function getMergedCategories() {
-    let saved = JSON.parse(localStorage.getItem("YMA_CATEGORIES")) || [];
-    let combined = [...defaultCategories];
+function getCombinedCategories() {
+    const saved = JSON.parse(localStorage.getItem("YMA_CATEGORIES")) || [];
+    const combined = [...defaultCategories];
     saved.forEach(item => {
-        let index = combined.findIndex(c => c.id === item.id);
-        if (index !== -1) combined[index] = item;
+        const idx = combined.findIndex(c => c.id === item.id);
+        if (idx !== -1) combined[idx] = item;
         else combined.push(item);
     });
     return combined;
 }
 
-function getMergedProducts() {
-    let saved = JSON.parse(localStorage.getItem("YMA_PRODUCTS")) || [];
-    let combined = [...defaultProducts];
+function getCombinedProducts() {
+    const saved = JSON.parse(localStorage.getItem("YMA_PRODUCTS")) || [];
+    const combined = [...defaultProducts];
     saved.forEach(item => {
-        let index = combined.findIndex(p => p.id === item.id);
-        if (index !== -1) combined[index] = item;
+        const idx = combined.findIndex(p => p.id === item.id);
+        if (idx !== -1) combined[idx] = item;
         else combined.push(item);
     });
     return combined;
 }
 
-let categories = getMergedCategories();
-let products = getMergedProducts();
-
+let categories = getCombinedCategories();
+let products = getCombinedProducts();
 let promos = JSON.parse(localStorage.getItem("YMA_PROMOS")) || defaultPromos;
 let creators = JSON.parse(localStorage.getItem("YMA_CREATORS")) || defaultCreators;
 let orders = JSON.parse(localStorage.getItem("YMA_ORDERS")) || [];
@@ -1203,7 +1194,7 @@ let messages = JSON.parse(localStorage.getItem("YMA_MESSAGES")) || [];
 let admins = JSON.parse(localStorage.getItem("YMA_ADMINS")) || defaultAdmins;
 let cart = JSON.parse(localStorage.getItem("YMA_CART")) || [];
 
-function save(){
+function save() {
     localStorage.setItem("YMA_CATEGORIES", JSON.stringify(categories));
     localStorage.setItem("YMA_PRODUCTS", JSON.stringify(products));
     localStorage.setItem("YMA_PROMOS", JSON.stringify(promos));
@@ -1215,48 +1206,77 @@ function save(){
     updateCartBadge();
 }
 
-function money(v){ return "€"+Number(v).toFixed(2); }
+function money(v) { return "€" + Number(v).toFixed(2); }
 
-function esc(v){
+function esc(v) {
     return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 }
 
-function renderIcon(iconStr){
-    if(iconStr && (iconStr.startsWith("http://") || iconStr.startsWith("https://") || iconStr.startsWith("data:image"))){
+function renderIcon(iconStr) {
+    if (iconStr && (iconStr.startsWith("http://") || iconStr.startsWith("https://") || iconStr.startsWith("data:image"))) {
         return `<img src="${esc(iconStr)}" alt="logo">`;
     }
     return iconStr || "⭐";
 }
 
-function openModal(){ document.getElementById("modal").classList.add("show"); }
-function closeModal(){ document.getElementById("modal").classList.remove("show"); }
+function openModal() { document.getElementById("modal").classList.add("show"); }
+function closeModal() { document.getElementById("modal").classList.remove("show"); }
 
-/* ================= CART MANAGEMENT ================= */
+function renderProducts() {
+    const container = document.getElementById("servicesContainer");
+    if (!container) return;
 
-function updateCartBadge(){
-    const countEl = document.getElementById("cartCountNav");
-    if(countEl) countEl.textContent = cart.length;
+    let html = "";
+    categories.forEach(cat => {
+        const catProducts = products.filter(p => p.categoryId === cat.id);
+        if (catProducts.length > 0) {
+            html += `<div class="category-title">${renderIcon(cat.icon)} ${esc(cat.name)}</div>`;
+            html += `<div class="grid">`;
+            catProducts.forEach(product => {
+                html += `
+                    <div class="card service">
+                        <div class="icon">${renderIcon(product.icon)}</div>
+                        <h3>${esc(product.name)}</h3>
+                        <p>${esc(product.description)}</p>
+                        <div class="price">${money(product.price)}</div>
+                        <ul class="features">
+                            ${(product.features || []).map(f => `<li>${esc(f)}</li>`).join("")}
+                        </ul>
+                        <button class="btn primary" onclick="addToCart(${product.id})" style="width:100%;">+ Добави в Количката</button>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+        }
+    });
+
+    container.innerHTML = html || `<div class="empty">Няма намерени услуги.</div>`;
 }
 
-function addToCart(prodId){
+function updateCartBadge() {
+    const countEl = document.getElementById("cartCountNav");
+    if (countEl) countEl.textContent = cart.length;
+}
+
+function addToCart(prodId) {
     const prod = products.find(p => p.id === prodId);
-    if(!prod) return;
+    if (!prod) return;
     
     cart.push({ cartItemId: Date.now() + Math.random(), ...prod });
     save();
     openCartModal();
 }
 
-function removeFromCart(cartItemId){
+function removeFromCart(cartItemId) {
     cart = cart.filter(item => item.cartItemId !== cartItemId);
     save();
     openCartModal();
 }
 
-function openCartModal(){
+function openCartModal() {
     document.getElementById("modalTitle").textContent = "🛒 Вашата Количка";
     
-    if(!cart.length){
+    if (!cart.length) {
         document.getElementById("modalContent").innerHTML = `
             <div class="empty">Количката Ви е празна.</div>
             <button class="btn primary" onclick="closeModal()" style="width:100%;">Към услугите</button>
@@ -1315,7 +1335,7 @@ function openCartModal(){
     openModal();
 }
 
-function applyPromoToCart(){
+function applyPromoToCart() {
     const code = document.getElementById("cartPromo").value.trim().toUpperCase();
     const msgEl = document.getElementById("promoMsg");
     const totalEl = document.getElementById("cartTotalDisplay");
@@ -1323,13 +1343,13 @@ function applyPromoToCart(){
     let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
     const promo = promos.find(p => p.code === code);
 
-    if(promo){
+    if (promo) {
         let discounted = subtotal * ((100 - promo.discount) / 100);
         msgEl.style.color = "#55e39d";
         msgEl.textContent = `Приложена отстъпка от ${promo.discount}%!`;
         totalEl.textContent = money(discounted);
     } else {
-        if(code !== ""){
+        if (code !== "") {
             msgEl.style.color = "#ff7890";
             msgEl.textContent = "Невалиден промо код.";
         } else {
@@ -1339,9 +1359,9 @@ function applyPromoToCart(){
     }
 }
 
-function checkoutCart(e){
+function checkoutCart(e) {
     e.preventDefault();
-    if(!cart.length) return;
+    if (!cart.length) return;
 
     const name = document.getElementById("cartName").value.trim();
     const contactInfo = document.getElementById("cartEmail").value.trim();
@@ -1351,42 +1371,55 @@ function checkoutCart(e){
     let finalPrice = subtotal;
 
     const promo = promos.find(p => p.code === promoCode);
-    if(promo){
-        finalPrice = subtotal * ((100 - promo.discount) / 100);
-    }
+    if (promo) finalPrice = subtotal * ((100 - promo.discount) / 100);
 
     const itemNames = cart.map(i => i.name).join(", ");
 
-    const newOrder = {
+    orders.push({
         id: Date.now(),
         productName: itemNames,
         name: name,
         email: contactInfo,
         total: finalPrice,
         date: new Date().toISOString()
-    };
+    });
 
-    orders.push(newOrder);
     cart = [];
     save();
     closeModal();
-
-    alert(`Благодарим за поръчката, ${name}!\n\nПоръчани продукти: ${itemNames}\nКрайна сума: ${money(finalPrice)}\n\nСега ще бъдете пренасочени към нашия Discord сървър, за да уточним плащането.`);
-
+    alert(`Благодарим за поръчката, ${name}!\nКрайна сума: ${money(finalPrice)}`);
     window.open(discordInviteUrl, '_blank');
 }
 
-/* ИЗТРИВАНЕ НА ПОРЪЧКИ В АДМИН ПАНЕЛА */
-function deleteOrder(orderId){
-    if(confirm("Сигурни ли сте, че искате да изтриете тази поръчка?")){
-        orders = orders.filter(o => o.id !== orderId);
+function supportCreatorFromPage() {
+    const code = document.getElementById("pageCreatorInput").value.trim().toUpperCase();
+    const status = document.getElementById("pageCreatorStatus");
+    const creator = creators.find(c => c.code === code);
+
+    if (creator) {
+        creator.supportsCount = (creator.supportsCount || 0) + 1;
         save();
-        renderAdmin();
+        status.style.color = "#55e39d";
+        status.textContent = `Успешно подкрепихте ${creator.name}!`;
+    } else {
+        status.style.color = "#ff7890";
+        status.textContent = "Невалиден Creator код!";
     }
 }
 
-/* ВХОД В АДМИН ПАНЕЛА */
-function openAdminLogin(){
+function sendMessage(e) {
+    e.preventDefault();
+    const name = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const msg = document.getElementById("contactMessage").value.trim();
+
+    messages.push({ id: Date.now(), name, email, message: msg, date: new Date().toISOString() });
+    save();
+    alert("Благодарим Ви! Съобщението Ви беше изпратено успешно.");
+    e.target.reset();
+}
+
+function openAdminLogin() {
     document.getElementById("modalTitle").textContent = "🔒 Админ Вход";
     document.getElementById("modalContent").innerHTML = `
         <form onsubmit="handleAdminLogin(event)">
@@ -1406,13 +1439,13 @@ function openAdminLogin(){
     openModal();
 }
 
-function handleAdminLogin(e){
+function handleAdminLogin(e) {
     e.preventDefault();
     const u = document.getElementById("loginUsername").value.trim();
     const p = document.getElementById("loginPassword").value.trim();
     
     const adminUser = admins.find(a => a.username === u && a.password === p);
-    if(adminUser){
+    if (adminUser) {
         closeModal();
         document.getElementById("site").style.display = "none";
         document.getElementById("admin").style.display = "block";
@@ -1422,109 +1455,26 @@ function handleAdminLogin(e){
     }
 }
 
-function logout(){
+function logout() {
     document.getElementById("admin").style.display = "none";
     document.getElementById("site").style.display = "block";
 }
 
-/* SUPPORT A CREATOR */
-function supportCreatorFromPage(){
-    const input = document.getElementById("pageCreatorInput");
-    const status = document.getElementById("pageCreatorStatus");
-    const code = input.value.trim().toUpperCase();
-
-    if(!code){
-        status.style.color = "#ff7890";
-        status.textContent = "Моля, въведете код!";
-        return;
-    }
-
-    const creatorIndex = creators.findIndex(c => c.code === code);
-    if(creatorIndex !== -1){
-        creators[creatorIndex].supportsCount = (creators[creatorIndex].supportsCount || 0) + 1;
-        save();
-        status.style.color = "#55e39d";
-        status.innerHTML = `✓ Успешно подкрепихте <b>${esc(creators[creatorIndex].name)}</b>!`;
-        input.value = "";
-    } else {
-        status.style.color = "#ff7890";
-        status.textContent = "Няма намерен такъв Creator код!";
-    }
+function showAdminPage(pageId, btn) {
+    document.querySelectorAll('.admin-content > div').forEach(div => div.classList.add('hidden'));
+    document.getElementById('page-' + pageId).classList.remove('hidden');
+    document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
 }
 
-/* CONTACT FORM */
-function sendMessage(e){
-    e.preventDefault();
-    const name = document.getElementById("contactName").value.trim();
-    const email = document.getElementById("contactEmail").value.trim();
-    const msg = document.getElementById("contactMessage").value.trim();
-
-    messages.push({ id: Date.now(), name, email, message: msg, date: new Date().toISOString() });
-    save();
-
-    document.getElementById("contactName").value = "";
-    document.getElementById("contactEmail").value = "";
-    document.getElementById("contactMessage").value = "";
-
-    alert("Благодарим Ви! Вашето съобщение беше изпратено успешно.");
-}
-
-/* RENDER PRODUCTS */
-function renderProducts(){
-    const container = document.getElementById("servicesContainer");
-    let html = "";
-
-    if(!products.length){
-        container.innerHTML = `<div class="empty">Все още няма добавени продукти.</div>`;
-        return;
-    }
-
-    categories.forEach(cat => {
-        const catProducts = products.filter(p => p.categoryId === cat.id);
-        if(catProducts.length > 0) {
-            html += `<div class="category-title"><span>${renderIcon(cat.icon)}</span> ${esc(cat.name)}</div>`;
-            html += `<div class="grid">`;
-            catProducts.forEach(product => {
-                html += `
-                    <div class="card service">
-                        <div class="icon">${renderIcon(product.icon)}</div>
-                        <h3>${esc(product.name)}</h3>
-                        <p>${esc(product.description)}</p>
-                        <div class="price">${money(product.price)}</div>
-                        <ul class="features">
-                            ${(product.features || []).map(f=>`<li>${esc(f)}</li>`).join("")}
-                        </ul>
-                        <button class="btn primary" onclick="addToCart(${product.id})" style="width:100%;">+ Добави в Количката</button>
-                    </div>
-                `;
-            });
-            html += `</div>`;
-        }
-    });
-
-    container.innerHTML = html;
-}
-
-/* ADMIN FUNCTIONS */
-function showAdminPage(pageId, btn){
-    document.querySelectorAll(".admin-content > div").forEach(d => d.classList.add("hidden"));
-    document.getElementById("page-" + pageId).classList.remove("hidden");
-    document.querySelectorAll(".side-btn").forEach(b => b.classList.remove("active"));
-    if(btn) btn.classList.add("active");
-}
-
-function renderAdmin(){
-    document.getElementById("adminProducts").textContent = products.length;
-    document.getElementById("adminOrders").textContent = orders.length;
-    
-    let rev = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+function renderAdmin() {
+    const rev = orders.reduce((sum, o) => sum + o.total, 0);
     document.getElementById("adminRevenue").textContent = money(rev);
-    
-    let uniqueCust = new Set(orders.map(o => o.email)).size;
-    document.getElementById("adminCustomers").textContent = uniqueCust;
+    document.getElementById("adminOrders").textContent = orders.length;
+    document.getElementById("adminCustomers").textContent = new Set(orders.map(o => o.email)).size;
+    document.getElementById("adminProducts").textContent = products.length;
 
-    renderRecentOrders();
-    renderOrders();
+    renderOrdersAdmin();
     renderPromosAdmin();
     renderCreatorsAdmin();
     renderCategoriesAdmin();
@@ -1533,73 +1483,55 @@ function renderAdmin(){
     renderAdminsAdmin();
 }
 
-function renderRecentOrders(){
-    const el = document.getElementById("recentOrders");
-    if(!orders.length){
-        el.innerHTML = `<div class="empty">Няма поръчки</div>`;
-        return;
-    }
-    let html = `<table><tr><th>ID</th><th>Продукти</th><th>Клиент</th><th>Сума</th><th>Действия</th></tr>`;
-    orders.slice(-5).reverse().forEach(o => {
-        html += `<tr>
-            <td>#${o.id}</td>
-            <td>${esc(o.productName || 'Услуга')}</td>
-            <td>${esc(o.name || 'Анонимен')}</td>
-            <td>${money(o.total || 0)}</td>
-            <td><button class="btn danger small" onclick="deleteOrder(${o.id})">Изтрий</button></td>
-        </tr>`;
-    });
-    html += `</table>`;
-    el.innerHTML = html;
-}
-
-function renderOrders(){
+function renderOrdersAdmin() {
     const el = document.getElementById("ordersTable");
-    if(!orders.length){
-        el.innerHTML = `<div class="empty">Няма налични поръчки.</div>`;
-        return;
-    }
-    let html = `<table><tr><th>ID</th><th>Дата</th><th>Продукти</th><th>Клиент</th><th>Контакт</th><th>Сума</th><th>Действия</th></tr>`;
-    orders.forEach(o => {
-        html += `<tr>
-            <td>#${o.id}</td>
-            <td>${new Date(o.date).toLocaleDateString()}</td>
-            <td><b>${esc(o.productName || 'Услуга')}</b></td>
-            <td>${esc(o.name || 'Анонимен')}</td>
-            <td>${esc(o.email || '-')}</td>
-            <td>${money(o.total || 0)}</td>
-            <td><button class="btn danger small" onclick="deleteOrder(${o.id})">Изтрий</button></td>
-        </tr>`;
-    });
-    html += `</table>`;
-    el.innerHTML = html;
+    const recEl = document.getElementById("recentOrders");
+    
+    let html = `
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Услуга/Продукт</th>
+                    <th>Клиент</th>
+                    <th>Контакт</th>
+                    <th>Сума</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${orders.map(o => `
+                    <tr>
+                        <td>#${o.id}</td>
+                        <td>${esc(o.productName)}</td>
+                        <td>${esc(o.name)}</td>
+                        <td>${esc(o.email)}</td>
+                        <td><strong>${money(o.total)}</strong></td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+    `;
+
+    if (orders.length === 0) html = "<div class='empty'>Няма налични поръчки.</div>";
+    if (el) el.innerHTML = html;
+    if (recEl) recEl.innerHTML = html;
 }
 
-function renderPromosAdmin(){
+function renderPromosAdmin() {
     const el = document.getElementById("promosAdmin");
-    if(!promos.length){
-        el.innerHTML = `<div class="empty">Няма промо кодове.</div>`;
-        return;
-    }
-    let html = `<table><tr><th>Код</th><th>Отстъпка</th><th>Действия</th></tr>`;
-    promos.forEach((p, idx) => {
-        html += `<tr>
-            <td><b>${esc(p.code)}</b></td>
-            <td>${p.discount}%</td>
-            <td><button class="btn danger small" onclick="deletePromo(${idx})">Изтрий</button></td>
-        </tr>`;
-    });
-    html += `</table>`;
-    el.innerHTML = html;
+    if (!el) return;
+
+    let html = promos.map((p, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,0.05);">
+            <div><strong>${esc(p.code)}</strong> - ${p.discount}% отстъпка</div>
+            <button class="btn danger small" onclick="deletePromo(${idx})">Изтрий</button>
+        </div>
+    `).join('');
+
+    el.innerHTML = html || "<div class='empty'>Няма промо кодове.</div>";
 }
 
-function deletePromo(idx){
-    promos.splice(idx, 1);
-    save();
-    renderPromosAdmin();
-}
-
-function openPromoForm(){
+function openPromoForm() {
     document.getElementById("modalTitle").textContent = "Нов Промо Код";
     document.getElementById("modalContent").innerHTML = `
         <form onsubmit="savePromo(event)">
@@ -1608,52 +1540,48 @@ function openPromoForm(){
                 <input id="promoCodeInput" class="input" required style="text-transform:uppercase;">
             </div>
             <div class="field">
-                <label>Процент отстъпка (%)</label>
+                <label>Отстъпка (%)</label>
                 <input id="promoDiscountInput" type="number" min="1" max="100" class="input" required>
             </div>
             <br>
-            <button class="btn primary">Запази</button>
+            <button class="btn primary" style="width:100%;">Добави</button>
         </form>
     `;
     openModal();
 }
 
-function savePromo(e){
+function savePromo(e) {
     e.preventDefault();
     const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
     const discount = Number(document.getElementById("promoDiscountInput").value);
+
     promos.push({ code, discount });
     save();
     closeModal();
     renderPromosAdmin();
 }
 
-function renderCreatorsAdmin(){
-    const el = document.getElementById("creatorsAdmin");
-    if(!creators.length){
-        el.innerHTML = `<div class="empty">Няма Creator кодове.</div>`;
-        return;
-    }
-    let html = `<table><tr><th>Код</th><th>Име</th><th>Подкрепяния</th><th>Действия</th></tr>`;
-    creators.forEach((c, idx) => {
-        html += `<tr>
-            <td><b>${esc(c.code)}</b></td>
-            <td>${esc(c.name)}</td>
-            <td>${c.supportsCount || 0}</td>
-            <td><button class="btn danger small" onclick="deleteCreator(${idx})">Изтрий</button></td>
-        </tr>`;
-    });
-    html += `</table>`;
-    el.innerHTML = html;
-}
-
-function deleteCreator(idx){
-    creators.splice(idx, 1);
+function deletePromo(idx) {
+    promos.splice(idx, 1);
     save();
-    renderCreatorsAdmin();
+    renderPromosAdmin();
 }
 
-function openCreatorForm(){
+function renderCreatorsAdmin() {
+    const el = document.getElementById("creatorsAdmin");
+    if (!el) return;
+
+    let html = creators.map((c, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,0.05);">
+            <div><strong>${esc(c.code)}</strong> (${esc(c.name)}) - Подкрепи: ${c.supportsCount || 0}</div>
+            <button class="btn danger small" onclick="deleteCreator(${idx})">Изтрий</button>
+        </div>
+    `).join('');
+
+    el.innerHTML = html || "<div class='empty'>Няма Creator кодове.</div>";
+}
+
+function openCreatorForm() {
     document.getElementById("modalTitle").textContent = "Нов Creator Код";
     document.getElementById("modalContent").innerHTML = `
         <form onsubmit="saveCreator(event)">
@@ -1662,135 +1590,71 @@ function openCreatorForm(){
                 <input id="creatorCodeInput" class="input" required style="text-transform:uppercase;">
             </div>
             <div class="field">
-                <label>Име на създателя</label>
+                <label>Име на Създателя</label>
                 <input id="creatorNameInput" class="input" required>
             </div>
             <br>
-            <button class="btn primary">Запази</button>
+            <button class="btn primary" style="width:100%;">Добави</button>
         </form>
     `;
     openModal();
 }
 
-function saveCreator(e){
+function saveCreator(e) {
     e.preventDefault();
     const code = document.getElementById("creatorCodeInput").value.trim().toUpperCase();
     const name = document.getElementById("creatorNameInput").value.trim();
+
     creators.push({ code, name, supportsCount: 0 });
     save();
     closeModal();
     renderCreatorsAdmin();
 }
 
-function renderCategoriesAdmin(){
+function deleteCreator(idx) {
+    creators.splice(idx, 1);
+    save();
+    renderCreatorsAdmin();
+}
+
+function renderCategoriesAdmin() {
     const el = document.getElementById("categoriesAdmin");
-    if(!categories.length){
-        el.innerHTML = `<div class="empty">Няма категории.</div>`;
-        return;
-    }
-    let html = `<table><tr><th>Иконка</th><th>Име</th><th>ID</th><th>Действия</th></tr>`;
-    categories.forEach((cat, idx) => {
-        html += `<tr>
-            <td>${renderIcon(cat.icon)}</td>
-            <td><b>${esc(cat.name)}</b></td>
-            <td><code>${esc(cat.id)}</code></td>
-            <td>
-                <button class="btn edit small" onclick="openCategoryEditor(${idx})">Редактирай</button>
-                <button class="btn danger small" onclick="deleteCategory(${idx})">Изтрий</button>
-            </td>
-        </tr>`;
-    });
-    html += `</table>`;
-    el.innerHTML = html;
+    if (!el) return;
+    
+    let html = categories.map((c, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,0.05);">
+            <div>${renderIcon(c.icon)} <strong>${esc(c.name)}</strong> (ID: ${esc(c.id)})</div>
+            <button class="btn danger small" onclick="deleteCategory(${idx})">Изтрий</button>
+        </div>
+    `).join("");
+    
+    el.innerHTML = html || "<div class='empty'>Няма категории</div>";
 }
 
-function deleteCategory(idx){
-    categories.splice(idx, 1);
-    save();
-    renderCategoriesAdmin();
-    renderProducts();
-}
-
-function openCategoryEditor(idx = null){
-    const isEdit = idx !== null;
-    const cat = isEdit ? categories[idx] : { id: '', name: '', icon: '⚡' };
-
-    document.getElementById("modalTitle").textContent = isEdit ? "Редактирай Секция" : "Нова Секция";
-    document.getElementById("modalContent").innerHTML = `
-        <form onsubmit="saveCategory(event, ${idx})">
-            <div class="field">
-                <label>ID на категорията (на англ., напр. marketing)</label>
-                <input id="catIdInput" class="input" required value="${esc(cat.id)}" ${isEdit ? 'disabled' : ''}>
-            </div>
-            <div class="field">
-                <label>Име на категорията</label>
-                <input id="catNameInput" class="input" required value="${esc(cat.name)}">
-            </div>
-            <div class="field">
-                <label>Иконка (Emoji или Линк към изображение)</label>
-                <input id="catIconInput" class="input" value="${esc(cat.icon)}" placeholder="⚡">
-            </div>
-            <br>
-            <button class="btn primary">Запази</button>
-        </form>
-    `;
-    openModal();
-}
-
-function saveCategory(e, idx){
-    e.preventDefault();
-    const id = document.getElementById("catIdInput").value.trim().toLowerCase();
-    const name = document.getElementById("catNameInput").value.trim();
-    const icon = document.getElementById("catIconInput").value.trim() || "⚡";
-
-    if(idx !== null && idx !== undefined){
-        categories[idx].name = name;
-        categories[idx].icon = icon;
-    } else {
-        categories.push({ id, name, icon });
-    }
-
-    save();
-    closeModal();
-    renderCategoriesAdmin();
-    renderProducts();
-}
-
-function renderProductsAdmin(){
+function renderProductsAdmin() {
     const el = document.getElementById("productsAdmin");
-    if(!products.length){
-        el.innerHTML = `<div class="empty">Няма продукти.</div>`;
-        return;
-    }
-    let html = "";
-    products.forEach((p, idx) => {
-        html += `
-            <div class="product-admin">
-                <div class="product-admin-icon">${renderIcon(p.icon)}</div>
-                <div>
-                    <b>${esc(p.name)}</b> — ${money(p.price)}
-                    <br><small class="muted">${esc(p.description)}</small>
-                </div>
-                <div class="product-admin-actions">
-                    <button class="btn edit small" onclick="openProductEditor(${idx})">Редактирай</button>
-                    <button class="btn danger small" onclick="deleteProduct(${idx})">Изтрий</button>
-                </div>
+    if (!el) return;
+
+    let html = products.map((p, idx) => `
+        <div class="product-admin">
+            <div class="product-admin-icon">${renderIcon(p.icon)}</div>
+            <div>
+                <strong>${esc(p.name)}</strong>
+                <div class="muted">${money(p.price)} - Kat: ${esc(p.categoryId)}</div>
             </div>
-        `;
-    });
-    el.innerHTML = html;
+            <div class="product-admin-actions">
+                <button class="btn edit small" onclick="openProductEditor(${idx})">Редактирай</button>
+                <button class="btn danger small" onclick="deleteProduct(${idx})">Изтрий</button>
+            </div>
+        </div>
+    `).join("");
+
+    el.innerHTML = html || "<div class='empty'>Няма продукти</div>";
 }
 
-function deleteProduct(idx){
-    products.splice(idx, 1);
-    save();
-    renderProductsAdmin();
-    renderProducts();
-}
-
-function openProductEditor(idx = null){
+function openProductEditor(idx = null) {
     const isEdit = idx !== null;
-    const prod = isEdit ? products[idx] : { name: '', categoryId: '', price: '', icon: '📱', description: '' };
+    const prod = isEdit ? products[idx] : { name: '', categoryId: categories[0]?.id || 'digital', price: '', icon: '📱', description: '' };
 
     document.getElementById("modalTitle").textContent = isEdit ? "Редактирай Продукт" : "Нов Продукт";
     let catOptions = categories.map(c => `<option value="${c.id}" ${prod.categoryId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join("");
@@ -1810,7 +1674,7 @@ function openProductEditor(idx = null){
                 <input id="prodPrice" type="number" step="0.01" class="input" required value="${prod.price}">
             </div>
             <div class="field">
-                <label>Иконка (Emoji или Линк)</label>
+                <label>Иконка (Emoji или URL)</label>
                 <input id="prodIcon" class="input" value="${esc(prod.icon)}" placeholder="📱">
             </div>
             <div class="field">
@@ -1818,13 +1682,13 @@ function openProductEditor(idx = null){
                 <textarea id="prodDesc" class="input" rows="3" required>${esc(prod.description)}</textarea>
             </div>
             <br>
-            <button class="btn primary">Запази</button>
+            <button class="btn primary" style="width:100%;">Запази Продукта</button>
         </form>
     `;
     openModal();
 }
 
-function saveProduct(e, idx){
+function saveProduct(e, idx) {
     e.preventDefault();
     const name = document.getElementById("prodName").value.trim();
     const categoryId = document.getElementById("prodCat").value;
@@ -1832,101 +1696,155 @@ function saveProduct(e, idx){
     const icon = document.getElementById("prodIcon").value.trim() || "🛍️";
     const description = document.getElementById("prodDesc").value.trim();
 
-    if(idx !== null && idx !== undefined){
-        products[idx].name = name;
-        products[idx].categoryId = categoryId;
-        products[idx].price = price;
-        products[idx].icon = icon;
-        products[idx].description = description;
+    if (idx !== null && idx !== undefined) {
+        products[idx] = { ...products[idx], name, categoryId, price, icon, description };
     } else {
         products.push({ id: Date.now(), categoryId, name, price, icon, description, features: [] });
     }
 
     save();
     closeModal();
-    renderProductsAdmin();
     renderProducts();
+    renderProductsAdmin();
 }
 
-function renderMessagesAdmin(){
-    const el = document.getElementById("messagesAdmin");
-    if(!messages.length){
-        el.innerHTML = `<div class="card panel"><div class="empty">Няма съобщения.</div></div>`;
-        return;
+function deleteProduct(idx) {
+    if (confirm("Сигурни ли сте, че искате да изтриете този продукт?")) {
+        products.splice(idx, 1);
+        save();
+        renderProducts();
+        renderProductsAdmin();
     }
-    let html = "";
-    messages.slice().reverse().forEach(m => {
-        html += `
-            <div class="card panel" style="margin-bottom:15px;">
-                <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
-                    <b>${esc(m.name)} (${esc(m.email)})</b>
-                    <small class="muted">${new Date(m.date).toLocaleString()}</small>
-                </div>
-                <p style="color:#ccc;">${esc(m.message)}</p>
-            </div>
-        `;
-    });
-    el.innerHTML = html;
 }
 
-function renderAdminsAdmin(){
-    const el = document.getElementById("adminsList");
-    let html = `<table><tr><th>Потребител</th><th>Роля</th><th>Действия</th></tr>`;
-    admins.forEach((a, idx) => {
-        html += `<tr>
-            <td><b>${esc(a.username)}</b> ${a.protected ? '<span class="admin-badge">Собственик</span>' : ''}</td>
-            <td>${esc(a.role)}</td>
-            <td>${a.protected ? '-' : `<button class="btn danger small" onclick="deleteAdmin(${idx})">Изтрий</button>`}</td>
-        </tr>`;
-    });
-    html += `</table>`;
-    el.innerHTML = html;
-}
-
-function deleteAdmin(idx){
-    admins.splice(idx, 1);
-    save();
-    renderAdminsAdmin();
-}
-
-function openAdminForm(){
-    document.getElementById("modalTitle").textContent = "Нов Администратор";
+function openCategoryEditor() {
+    document.getElementById("modalTitle").textContent = "Нова Категория";
     document.getElementById("modalContent").innerHTML = `
-        <form onsubmit="saveAdmin(event)">
+        <form onsubmit="saveCategory(event)">
             <div class="field">
-                <label>Потребителско име</label>
-                <input id="newAdminUser" class="input" required>
+                <label>ID на категорията (напр. social)</label>
+                <input id="catId" class="input" required placeholder="digital">
             </div>
             <div class="field">
-                <label>Парола</label>
-                <input id="newAdminPass" type="password" class="input" required>
+                <label>Име на категорията</label>
+                <input id="catName" class="input" required placeholder="Социални Мрежи">
             </div>
             <div class="field">
-                <label>Роля</label>
-                <input id="newAdminRole" class="input" value="Администратор">
+                <label>Иконка (Emoji)</label>
+                <input id="catIcon" class="input" value="⚡">
             </div>
             <br>
-            <button class="btn primary">Създай</button>
+            <button class="btn primary" style="width:100%;">Добави Категория</button>
         </form>
     `;
     openModal();
 }
 
-function saveAdmin(e){
+function saveCategory(e) {
     e.preventDefault();
-    const username = document.getElementById("newAdminUser").value.trim();
-    const password = document.getElementById("newAdminPass").value.trim();
-    const role = document.getElementById("newAdminRole").value.trim() || "Администратор";
+    const id = document.getElementById("catId").value.trim().toLowerCase();
+    const name = document.getElementById("catName").value.trim();
+    const icon = document.getElementById("catIcon").value.trim() || "⚡";
 
-    admins.push({ id: "admin-" + Date.now(), username, password, role, createdAt: new Date().toISOString() });
+    categories.push({ id, name, icon });
+    save();
+    closeModal();
+    renderProducts();
+    renderCategoriesAdmin();
+}
+
+function deleteCategory(idx) {
+    if (confirm("Сигурни ли сте? Всички продукти в тази категория ще спрат да се показват.")) {
+        categories.splice(idx, 1);
+        save();
+        renderProducts();
+        renderCategoriesAdmin();
+    }
+}
+
+function renderMessagesAdmin() {
+    const el = document.getElementById("messagesAdmin");
+    if (!el) return;
+
+    let html = messages.map((m, idx) => `
+        <div class="card panel" style="margin-bottom:15px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <strong>${esc(m.name)} (${esc(m.email)})</strong>
+                <button class="btn danger small" onclick="deleteMessage(${idx})">Изтрий</button>
+            </div>
+            <p style="color:#aaa;">${esc(m.message)}</p>
+        </div>
+    `).join('');
+
+    el.innerHTML = html || "<div class='empty'>Няма нови съобщения.</div>";
+}
+
+function deleteMessage(idx) {
+    messages.splice(idx, 1);
+    save();
+    renderMessagesAdmin();
+}
+
+function renderAdminsAdmin() {
+    const el = document.getElementById("adminsList");
+    if (!el) return;
+
+    let html = admins.map((a, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,0.05);">
+            <div><strong>${esc(a.username)}</strong> (${esc(a.role)})</div>
+            ${!a.protected ? `<button class="btn danger small" onclick="deleteAdmin(${idx})">Изтрий</button>` : `<span class="admin-badge">Защитен</span>`}
+        </div>
+    `).join('');
+
+    el.innerHTML = html;
+}
+
+function openAdminForm() {
+    document.getElementById("modalTitle").textContent = "Нов Администратор";
+    document.getElementById("modalContent").innerHTML = `
+        <form onsubmit="saveAdmin(event)">
+            <div class="field">
+                <label>Потребителско име</label>
+                <input id="adminUsernameInput" class="input" required>
+            </div>
+            <div class="field">
+                <label>Парола</label>
+                <input id="adminPasswordInput" type="password" class="input" required>
+            </div>
+            <div class="field">
+                <label>Роля</label>
+                <input id="adminRoleInput" class="input" value="Администратор">
+            </div>
+            <br>
+            <button class="btn primary" style="width:100%;">Добави Админ</button>
+        </form>
+    `;
+    openModal();
+}
+
+function saveAdmin(e) {
+    e.preventDefault();
+    const username = document.getElementById("adminUsernameInput").value.trim();
+    const password = document.getElementById("adminPasswordInput").value.trim();
+    const role = document.getElementById("adminRoleInput").value.trim();
+
+    admins.push({ id: Date.now(), username, password, role, createdAt: new Date().toISOString() });
     save();
     closeModal();
     renderAdminsAdmin();
 }
 
-// Първоначално зареждане
-updateCartBadge();
-renderProducts();
+function deleteAdmin(idx) {
+    admins.splice(idx, 1);
+    save();
+    renderAdminsAdmin();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    updateCartBadge();
+    renderProducts();
+});
 </script>
+
 </body>
 </html>
