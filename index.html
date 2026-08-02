@@ -1140,7 +1140,8 @@ document.addEventListener('keydown', function(event) {
 const discordInviteUrl = "https://discord.gg/xshsRDWrwH";
 
 /* =========================================================
-   ПЪРВОНАЧАЛНИ ДАННИ (DEFAULT)
+   1. ПЪРВОНАЧАЛНИ ДАННИ В САМИЯ HTML (Виждат се от абсолютно всеки посетител!)
+   Можете да добавяте вашите основни услуги директно тук!
    ========================================================= */
 const defaultCategories = [
     { id: "digital", name: "Дигитални Услуги", icon: "⚡" },
@@ -1167,9 +1168,34 @@ const defaultAdmins = [
     { id:"main-admin", username:"admin", password:"yuseinov2026", role:"Собственик", createdAt:new Date().toISOString(), protected:true }
 ];
 
-/* Зареждане от localStorage с поддръжка за запазване на промените */
-let categories = JSON.parse(localStorage.getItem("YMA_CATEGORIES")) || defaultCategories;
-let products = JSON.parse(localStorage.getItem("YMA_PRODUCTS")) || defaultProducts;
+/* =========================================================
+   2. ОБЕДИНЯВАНЕ НА HTML ДАННИТЕ С ТЕЗИ ОТ АДМИН ПАНЕЛА
+   ========================================================= */
+function getMergedCategories() {
+    let saved = JSON.parse(localStorage.getItem("YMA_CATEGORIES")) || [];
+    let combined = [...defaultCategories];
+    saved.forEach(item => {
+        let index = combined.findIndex(c => c.id === item.id);
+        if (index !== -1) combined[index] = item;
+        else combined.push(item);
+    });
+    return combined;
+}
+
+function getMergedProducts() {
+    let saved = JSON.parse(localStorage.getItem("YMA_PRODUCTS")) || [];
+    let combined = [...defaultProducts];
+    saved.forEach(item => {
+        let index = combined.findIndex(p => p.id === item.id);
+        if (index !== -1) combined[index] = item;
+        else combined.push(item);
+    });
+    return combined;
+}
+
+let categories = getMergedCategories();
+let products = getMergedProducts();
+
 let promos = JSON.parse(localStorage.getItem("YMA_PROMOS")) || defaultPromos;
 let creators = JSON.parse(localStorage.getItem("YMA_CREATORS")) || defaultCreators;
 let orders = JSON.parse(localStorage.getItem("YMA_ORDERS")) || [];
