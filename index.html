@@ -1139,6 +1139,9 @@ document.addEventListener('keydown', function(event) {
 
 const discordInviteUrl = "https://discord.gg/xshsRDWrwH";
 
+/* =========================================================
+   ВГРАДЕНИ КАТЕГОРИИ И ПРОДУКТИ (ВИДИМИ ЗА ВСИЧКИ)
+   ========================================================= */
 const defaultCategories = [
     { id: "digital", name: "Дигитални Услуги", icon: "⚡" },
     { id: "development", name: "Разработка & Стратегия", icon: "💻" }
@@ -1164,8 +1167,9 @@ const defaultAdmins = [
     { id:"main-admin", username:"admin", password:"yuseinov2026", role:"Собственик", createdAt:new Date().toISOString(), protected:true }
 ];
 
+// Зареждаме продуктите директно от вградения масив (defaultProducts)
 let categories = JSON.parse(localStorage.getItem("YMA_CATEGORIES")) || defaultCategories;
-let products = JSON.parse(localStorage.getItem("YMA_PRODUCTS")) || defaultProducts;
+let products = defaultProducts; 
 let promos = JSON.parse(localStorage.getItem("YMA_PROMOS")) || defaultPromos;
 let creators = JSON.parse(localStorage.getItem("YMA_CREATORS")) || defaultCreators;
 let orders = JSON.parse(localStorage.getItem("YMA_ORDERS")) || [];
@@ -1337,7 +1341,7 @@ function checkoutCart(e){
     };
 
     orders.push(newOrder);
-    cart = []; // изчистваме количката
+    cart = [];
     save();
     closeModal();
 
