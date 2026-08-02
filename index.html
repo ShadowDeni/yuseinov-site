@@ -280,6 +280,39 @@ section{
     font-size:16px;
 }
 
+/* ================= CREATOR BANNER SECTION ================= */
+
+.creator-section{
+    background:linear-gradient(180deg, rgba(130,103,255,0.05) 0%, rgba(5,5,7,0) 100%);
+    border-top:1px solid rgba(130,103,255,0.15);
+    border-bottom:1px solid rgba(130,103,255,0.15);
+    padding:60px 0;
+    text-align:center;
+}
+
+.creator-card{
+    max-width:600px;
+    margin:25px auto 0 auto;
+    padding:30px;
+    border-radius:24px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.creator-input-group{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.creator-status{
+    margin-top:15px;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* ================= PRODUCTS & GRID ================= */
+
 .category-title{
     font-size:26px;
     margin-top:50px;
@@ -625,7 +658,7 @@ footer{
 .promo-box{
     display:flex;
     gap:8px;
-    margin-top:15px;
+    margin-top:12px;
 }
 
 /* ================= ADMIN ================= */
@@ -827,6 +860,7 @@ td{
     .admin-content{ padding:18px; }
     .product-admin{ grid-template-columns:45px 1fr; }
     .product-admin-actions{ grid-column:1/-1; }
+    .creator-input-group{ flex-direction:column; }
 }
 </style>
 </head>
@@ -842,6 +876,7 @@ YUSEINOV <span>MARKETING</span>
 </div>
 <nav class="navlinks">
 <a href="#services">Услуги</a>
+<a href="#creator">Support a Creator</a>
 <a href="#reviews">Отзиви</a>
 <a href="#faq">ЧЗВ</a>
 <a href="#contact">Контакт</a>
@@ -879,6 +914,24 @@ Discord
 <div class="stat"><b>24/7</b><span>Поддръжка</span></div>
 <div class="stat"><b>99%</b><span>Доволни Клиенти</span></div>
 <div class="stat"><b>100%</b><span>Качество</span></div>
+</div>
+</div>
+</section>
+
+<section id="creator" class="creator-section">
+<div class="container">
+<div class="eyebrow">ОБЩНОСТ</div>
+<h2 class="section-title">Support a Creator</h2>
+<p class="section-description">Имате ли любим създател на съдържание? Подкрепете го, като въведете неговия код тук!</p>
+
+<div class="creator-card">
+<div style="font-size:40px;margin-bottom:10px;">⭐</div>
+<h3>Въведете Creator Код</h3>
+<div class="creator-input-group">
+<input id="pageCreatorInput" class="input" placeholder="Напр. YUSEINOV" style="text-transform:uppercase;text-align:center;font-weight:bold;letter-spacing:1px;">
+<button class="btn primary" onclick="supportCreatorFromPage()">Подкрепи</button>
+</div>
+<div id="pageCreatorStatus" class="creator-status"></div>
 </div>
 </div>
 </section>
@@ -974,6 +1027,7 @@ Discord
 <div class="footer-col">
 <h4>Навигация</h4>
 <a href="#services">Услуги</a>
+<a href="#creator">Support a Creator</a>
 <a href="#reviews">Отзиви</a>
 <a href="#faq">ЧЗВ</a>
 <a href="#contact">Контакти</a>
@@ -1005,6 +1059,7 @@ Discord
 <button class="side-btn active" onclick="showAdminPage('dashboard',this)">📊 <span class="side-text">Дашборд</span></button>
 <button class="side-btn" onclick="showAdminPage('orders',this)">📦 <span class="side-text">Поръчки</span></button>
 <button class="side-btn" onclick="showAdminPage('promos',this)">🎟️ <span class="side-text">Промо Кодове</span></button>
+<button class="side-btn" onclick="showAdminPage('creators',this)">⭐ <span class="side-text">Creator Кодове</span></button>
 <button class="side-btn" onclick="showAdminPage('categories',this)">📁 <span class="side-text">Секции/Категории</span></button>
 <button class="side-btn" onclick="showAdminPage('products',this)">🛍️ <span class="side-text">Продукти</span></button>
 <button class="side-btn" onclick="showAdminPage('messages',this)">💬 <span class="side-text">Съобщения</span></button>
@@ -1070,6 +1125,16 @@ Discord
 </div>
 <div class="card panel">
 <div id="promosAdmin"></div>
+</div>
+</div>
+
+<div id="page-creators" class="hidden">
+<div class="admin-header">
+<h1>Support a Creator Кодове</h1>
+<button class="btn primary" onclick="openCreatorForm()">+ Нов Creator Код</button>
+</div>
+<div class="card panel">
+<div id="creatorsAdmin"></div>
 </div>
 </div>
 
@@ -1141,6 +1206,10 @@ const defaultPromos = [
     { code: "DISCORD15", discount: 15 }
 ];
 
+const defaultCreators = [
+    { code: "YUSEINOV", name: "Yuseinov", supportsCount: 0 }
+];
+
 const defaultAdmins = [
     { id:"main-admin", username:"admin", password:"yuseinov2026", role:"Собственик", createdAt:new Date().toISOString(), protected:true }
 ];
@@ -1148,16 +1217,19 @@ const defaultAdmins = [
 let categories = JSON.parse(localStorage.getItem("YMA_CATEGORIES")) || defaultCategories;
 let products = JSON.parse(localStorage.getItem("YMA_PRODUCTS")) || defaultProducts;
 let promos = JSON.parse(localStorage.getItem("YMA_PROMOS")) || defaultPromos;
+let creators = JSON.parse(localStorage.getItem("YMA_CREATORS")) || defaultCreators;
 let orders = JSON.parse(localStorage.getItem("YMA_ORDERS")) || [];
 let messages = JSON.parse(localStorage.getItem("YMA_MESSAGES")) || [];
 let cart = JSON.parse(localStorage.getItem("YMA_CART")) || [];
 let admins = JSON.parse(localStorage.getItem("YMA_ADMINS")) || defaultAdmins;
+
 let discountPercent = 0;
 
 function save(){
     localStorage.setItem("YMA_CATEGORIES", JSON.stringify(categories));
     localStorage.setItem("YMA_PRODUCTS", JSON.stringify(products));
     localStorage.setItem("YMA_PROMOS", JSON.stringify(promos));
+    localStorage.setItem("YMA_CREATORS", JSON.stringify(creators));
     localStorage.setItem("YMA_ORDERS", JSON.stringify(orders));
     localStorage.setItem("YMA_MESSAGES", JSON.stringify(messages));
     localStorage.setItem("YMA_CART", JSON.stringify(cart));
@@ -1179,6 +1251,32 @@ function renderIcon(iconStr){
 
 function openModal(){ document.getElementById("modal").classList.add("show"); }
 function closeModal(){ document.getElementById("modal").classList.remove("show"); }
+
+/* PAGE CREATOR SUPPORT */
+function supportCreatorFromPage(){
+    const input = document.getElementById("pageCreatorInput");
+    const status = document.getElementById("pageCreatorStatus");
+    const code = input.value.trim().toUpperCase();
+
+    if(!code){
+        status.style.color = "#ff7890";
+        status.textContent = "Моля, въведете код!";
+        return;
+    }
+
+    const creatorIndex = creators.findIndex(c => c.code === code);
+    if(creatorIndex !== -1){
+        creators[creatorIndex].supportsCount = (creators[creatorIndex].supportsCount || 0) + 1;
+        save();
+        status.style.color = "#55e39d";
+        status.innerHTML = `✓ Успешно подкрепихте <b>${esc(creators[creatorIndex].name)}</b>! Благодарим Ви.`;
+        input.value = "";
+        renderAdmin();
+    } else {
+        status.style.color = "#ff7890";
+        status.textContent = "Няма намерен такъв Creator код!";
+    }
+}
 
 function renderProducts(){
     const container = document.getElementById("servicesContainer");
@@ -1212,7 +1310,6 @@ function renderProducts(){
         }
     });
 
-    // Извежда и продукти без категория, ако има такива
     const uncategorized = products.filter(p => !categories.some(c => c.id === p.categoryId));
     if(uncategorized.length > 0){
         html += `<div class="category-title"><span>⭐</span> Други Услуги</div>`;
@@ -1504,7 +1601,7 @@ function logout(){
 }
 
 function showAdminPage(page,btn){
-    ["dashboard","orders","promos","categories","products","messages","admins"].forEach(n=>{
+    ["dashboard","orders","promos","creators","categories","products","messages","admins"].forEach(n=>{
         document.getElementById("page-"+n).classList.add("hidden");
     });
     document.getElementById("page-"+page).classList.remove("hidden");
@@ -1523,6 +1620,7 @@ function renderAdmin(){
     renderRecentOrders();
     renderOrders();
     renderPromosAdmin();
+    renderCreatorsAdmin();
     renderCategoriesAdmin();
     renderProductsAdmin();
     renderMessages();
@@ -1653,6 +1751,71 @@ function savePromo(){
 function deletePromo(i){
     if(confirm("Изтриване на промо кода?")){
         promos.splice(i, 1);
+        save();
+        renderAdmin();
+    }
+}
+
+/* SUPPORT A CREATOR MANAGER */
+function renderCreatorsAdmin(){
+    const box = document.getElementById("creatorsAdmin");
+    if(!creators.length){
+        box.innerHTML=`<div class="empty">Няма добавени Creator кодове.</div>`;
+        return;
+    }
+    box.innerHTML = creators.map((c, idx)=>`
+        <div class="product-admin">
+            <div class="product-admin-icon">⭐</div>
+            <div>
+                <b>${esc(c.code)}</b> (${esc(c.name)})
+                <div class="muted">Брой хора, които са го подкрепили в сайта: <b>${c.supportsCount || 0}</b></div>
+            </div>
+            <div class="product-admin-actions">
+                <button class="btn small danger" onclick="deleteCreator(${idx})">Изтрий</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function openCreatorForm(){
+    document.getElementById("modalTitle").textContent="Добави Creator Код";
+    document.getElementById("modalContent").innerHTML=`
+        <div class="field">
+            <label>Creator Код (напр. YUSEINOV)</label>
+            <input id="newCreatorCode" class="input" style="text-transform:uppercase;">
+        </div>
+        <div class="field">
+            <label>Име на Създателя (напр. Alex Yuseinov)</label>
+            <input id="newCreatorName" class="input">
+        </div>
+        <button class="pay-btn" onclick="saveCreator()">Запази Creator</button>
+    `;
+    openModal();
+}
+
+function saveCreator(){
+    const code = document.getElementById("newCreatorCode").value.trim().toUpperCase();
+    const name = document.getElementById("newCreatorName").value.trim();
+
+    if(!code || !name){
+        alert("Моля, попълнете всички полета.");
+        return;
+    }
+
+    if(creators.some(c => c.code === code)){
+        alert("Този Creator код вече съществува!");
+        return;
+    }
+
+    creators.push({ code, name, supportsCount: 0 });
+    save();
+    closeModal();
+    renderAdmin();
+}
+
+function deleteCreator(i){
+    if(confirm("Изтриване на Creator кода?")){
+        creators.splice(i, 1);
         save();
         renderAdmin();
     }
