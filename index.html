@@ -1140,7 +1140,7 @@ document.addEventListener('keydown', function(event) {
 const discordInviteUrl = "https://discord.gg/xshsRDWrwH";
 
 /* =========================================================
-   ВГРАДЕНИ КАТЕГОРИИ И ПРОДУКТИ (ВИДИМИ ЗА ВСИЧКИ)
+   ПЪРВОНАЧАЛНИ ДАННИ (DEFAULT)
    ========================================================= */
 const defaultCategories = [
     { id: "digital", name: "Дигитални Услуги", icon: "⚡" },
@@ -1167,9 +1167,9 @@ const defaultAdmins = [
     { id:"main-admin", username:"admin", password:"yuseinov2026", role:"Собственик", createdAt:new Date().toISOString(), protected:true }
 ];
 
-// Зареждаме продуктите директно от вградения масив (defaultProducts)
+/* Зареждане от localStorage с поддръжка за запазване на промените */
 let categories = JSON.parse(localStorage.getItem("YMA_CATEGORIES")) || defaultCategories;
-let products = defaultProducts; 
+let products = JSON.parse(localStorage.getItem("YMA_PRODUCTS")) || defaultProducts;
 let promos = JSON.parse(localStorage.getItem("YMA_PROMOS")) || defaultPromos;
 let creators = JSON.parse(localStorage.getItem("YMA_CREATORS")) || defaultCreators;
 let orders = JSON.parse(localStorage.getItem("YMA_ORDERS")) || [];
